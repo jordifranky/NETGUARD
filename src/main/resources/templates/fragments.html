@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Fragmentos</title></head>
+<body>
+
+<span th:fragment="sev(s)" class="badge-ng" th:classappend="'sev-' + ${s.name().toLowerCase()}" th:text="${s.label}">Media</span>
+
+<span th:fragment="alertStatus(s)" class="badge-ng" th:classappend="'st-' + ${s.name().toLowerCase()}" th:text="${s.label}">Nueva</span>
+
+<span th:fragment="source(s)" class="badge-ng" th:classappend="'src-' + ${s.name().toLowerCase()}" th:text="${s.label}">Suricata</span>
+
+<span th:fragment="deviceStatus(s)" class="badge-ng" th:classappend="'st-' + ${s.name().toLowerCase()}" th:text="${s.label}">Activo</span>
+
+<span th:fragment="actionType(t)" class="badge-ng" th:classappend="'act-' + ${t.name().toLowerCase()}" th:text="${t.label}">Acción</span>
+
+</body>
+</html>

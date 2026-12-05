@@ -1,0 +1,5 @@
+{"timestamp":"2026-11-20T19:00:00.000000-0500","event_type":"flow","src_ip":"198.51.100.20","src_port":40000,"dest_ip":"192.0.2.10","dest_port":80,"proto":"TCP"}
+esto no es json
+{"timestamp":"2026-11-20T19:00:01.000000-0500","event_type":"flow","src_ip":"999.1.1.1","dest_ip":"192.0.2.10","dest_port":80,"proto":"TCP"}
+{"timestamp":"fecha-mala","event_type":"flow","src_ip":"198.51.100.20"}
+[1,2,3]

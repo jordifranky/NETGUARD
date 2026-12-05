@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Alertas de seguridad', 'alerts', ~{::main})}">
+<body>
+<main>
+    <div class="ng-card mb-3">
+        <div class="body">
+            <form th:action="@{/alerts}" method="get" class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label" for="q">Buscar</label>
+                    <input class="form-control" id="q" name="q" th:value="${q}" placeholder="IP o descripción...">
+                </div>
+                <div class="col-sm-4 col-md-2">
+                    <label class="form-label" for="status">Estado</label>
+                    <select class="form-select" id="status" name="status">
+                        <option value="">Todos</option>
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${s == status}">Estado</option>
+                    </select>
+                </div>
+                <div class="col-sm-4 col-md-2">
+                    <label class="form-label" for="severity">Gravedad</label>
+                    <select class="form-select" id="severity" name="severity">
+                        <option value="">Todas</option>
+                        <option th:each="s : ${severities}" th:value="${s}" th:text="${s.label}" th:selected="${s == severity}">Gravedad</option>
+                    </select>
+                </div>
+                <div class="col-sm-4 col-md-3">
+                    <label class="form-label" for="ruleCode">Regla activada</label>
+                    <select class="form-select" id="ruleCode" name="ruleCode">
+                        <option value="">Todas las reglas</option>
+                        <option th:each="r : ${rules}" th:value="${r.code}" th:text="${r.name}" th:selected="${r.code == ruleCode}">Regla</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-primary" type="submit">Filtrar</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/alerts}">Limpiar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="ng-card">
+        <div class="head"><h2>Alertas <span class="text-muted fw-normal" th:text="'(' + ${page.totalElements} + ')'">(0)</span></h2></div>
+        <div class="table-responsive">
+            <table class="table ng-table">
+                <thead><tr><th>#</th><th>Generada</th><th>Fuente</th><th>Regla</th><th>Descripción</th><th>Gravedad</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="a : ${page.content}" th:classappend="${a.severity.name() == 'CRITICAL' ? 'alert-row-critical' : (a.severity.name() == 'HIGH' ? 'alert-row-high' : '')}">
+                    <td th:text="${a.id}" class="fw-semibold">1</td>
+                    <td th:text="${@fmt.dateTime(a.createdAt)}" class="text-nowrap">fecha</td>
+                    <td><span th:replace="~{fragments :: source(${a.event.source})}"></span></td>
+                    <td th:text="${a.rule.name}" class="text-nowrap">regla</td>
+                    <td th:text="${a.description}" style="min-width: 260px;">descripción</td>
+                    <td><span th:replace="~{fragments :: sev(${a.severity})}"></span></td>
+                    <td><span th:replace="~{fragments :: alertStatus(${a.status})}"></span></td>
+                    <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/alerts/{id}(id=${a.id})}">Detalle</a></td>
+                </tr>
+                <tr th:if="${page.empty}">
+                    <td colspan="8">
+                        <div class="empty-state">
+                            <div class="title">No se encontraron alertas</div>
+                            <p>No hay alertas que coincidan con los filtros o todavía no se ha detectado actividad sospechosa.</p>
+                            <a class="btn btn-sm btn-outline-primary" th:href="@{/alerts}">Ver todas</a>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="body py-2 d-flex justify-content-between align-items-center" th:if="${page.totalPages > 1}">
+            <small class="text-muted" th:text="'Página ' + ${page.number + 1} + ' de ' + ${page.totalPages}">Página</small>
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item" th:classappend="${page.first} ? 'disabled'">
+                    <a class="page-link" th:href="@{/alerts(page=${page.number - 1}, status=${status}, severity=${severity}, ruleCode=${ruleCode}, q=${q})}">Anterior</a>
+                </li>
+                <li class="page-item" th:classappend="${page.last} ? 'disabled'">
+                    <a class="page-link" th:href="@{/alerts(page=${page.number + 1}, status=${status}, severity=${severity}, ruleCode=${ruleCode}, q=${q})}">Siguiente</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</main>
+</body>
+</html>

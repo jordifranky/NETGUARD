@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Acceso denegado', '', ~{::main})}">
+<body>
+<main>
+    <div class="ng-card" style="max-width: 640px;">
+        <div class="body text-center py-5">
+            <div class="display-4 fw-bold text-danger">403</div>
+            <h2 class="h5 mt-2">Acceso denegado</h2>
+            <p class="text-muted">Su rol no tiene permiso para realizar esta operación.</p>
+            <a class="btn btn-primary" th:href="@{/dashboard}">Volver al dashboard</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

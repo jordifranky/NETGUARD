@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, active, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · NETGUARD'">NETGUARD</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/netguard.css}">
+</head>
+<body>
+
+<div class="ng-sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<aside class="ng-sidebar" id="sidebar">
+    <a class="ng-brand" th:href="@{/dashboard}">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 3 6 10v13c0 11 7.5 19 18 22 10.5-3 18-11 18-22V10L24 3Z" fill="#0b192c" stroke="#2563eb" stroke-width="2.5"/>
+            <circle cx="24" cy="22" r="3.5" fill="#60a5fa"/>
+            <path d="M16 22a8 8 0 0 1 16 0M11.5 22a12.5 12.5 0 0 1 25 0" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M24 26v8" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span><span class="name">NETGUARD</span><span class="tag">MONITOREO DE SEGURIDAD</span></span>
+    </a>
+    <nav class="ng-nav">
+        <div class="section">Monitoreo</div>
+        <a th:href="@{/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Dashboard
+        </a>
+        <a th:href="@{/events}" th:classappend="${active == 'events'} ? 'active'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            Eventos de red
+        </a>
+        <a th:href="@{/alerts}" th:classappend="${active == 'alerts'} ? 'active'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            Alertas
+            <span class="ng-nav-badge" th:if="${newAlertsCount != null and newAlertsCount > 0}" th:text="${newAlertsCount}">0</span>
+        </a>
+
+        <div class="section">Gestión</div>
+        <a th:href="@{/devices}" th:classappend="${active == 'devices'} ? 'active'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Dispositivos
+        </a>
+        <a th:href="@{/actions}" th:classappend="${active == 'actions'} ? 'active'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            Respuesta y acciones
+        </a>
+
+        <div class="section">Ingesta</div>
+        <a th:href="@{/import}" th:classappend="${active == 'import'} ? 'active'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Importar EVE JSON
+        </a>
+        <a th:href="@{/simulator}" th:classappend="${active == 'simulator'} ? 'active'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3Z"/></svg>
+            Simulador
+        </a>
+
+        <div class="section" th:if="${isAdmin}">Administración</div>
+        <a th:if="${isAdmin}" th:href="@{/settings}" th:classappend="${active == 'settings'} ? 'active'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+            Configuración
+        </a>
+    </nav>
+    <div class="ng-sidebar-foot">
+        <strong>Grupo Bravo · Cibertec</strong><br>
+        Entorno académico de laboratorio
+    </div>
+</aside>
+
+<div class="ng-main">
+    <header class="ng-topbar">
+        <button class="btn btn-outline-secondary btn-sm ng-menu-btn" id="menuToggle" type="button" aria-label="Menú">☰</button>
+        <div class="ng-topbar-title">
+            <h1 th:text="${title}">Título</h1>
+        </div>
+
+        <div class="dropdown" th:if="${currentUser != null}">
+            <button class="ng-notif-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notificaciones de alertas">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>
+                </svg>
+                <span class="ng-notif-count" th:if="${newAlertsCount != null and newAlertsCount > 0}"
+                      th:text="${newAlertsCount > 99 ? '99+' : newAlertsCount}">0</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end ng-notif-menu">
+                <div class="ng-notif-head">
+                    <span>Alertas nuevas</span>
+                    <span class="badge bg-danger" th:text="${newAlertsCount != null ? newAlertsCount : 0}">0</span>
+                </div>
+                <div th:if="${#lists.isEmpty(notificationAlerts)}" class="p-3 text-center text-muted small">
+                    Sin alertas nuevas pendientes.
+                </div>
+                <a class="ng-notif-item" th:each="na : ${notificationAlerts}" th:href="@{/alerts/{id}(id=${na.id})}">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong class="text-truncate me-2" th:text="${na.rule.name}">Regla</strong>
+                        <span th:replace="~{fragments :: sev(${na.severity})}"></span>
+                    </div>
+                    <div class="text-muted text-truncate" th:text="${na.description}">Descripción</div>
+                    <small class="text-muted" th:text="${@fmt.dateTime(na.createdAt)}">fecha</small>
+                </a>
+                <div class="p-2 bg-light text-center border-top">
+                    <a class="small fw-semibold" th:href="@{/alerts(status=NEW)}">Ver alertas nuevas →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="ng-user">
+            <div class="ng-avatar" th:text="${currentUser != null ? #strings.substring(currentUser, 0, 1) : '?'}">A</div>
+            <div class="who d-none d-md-block">
+                <strong th:text="${currentUser}">usuario</strong><br>
+                <small th:if="${currentUser != null}" th:text="${isAdmin} ? 'Administrador' : 'Analista'">Rol</small>
+            </div>
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="btn btn-outline-secondary btn-sm">Salir</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="ng-content">
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert" th:if="${success}">
+            <span th:text="${success}">OK</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert" th:if="${error}">
+            <span th:text="${error}">Error</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+
+        <th:block th:replace="${content}"></th:block>
+    </div>
+</div>
+
+<div class="modal fade" id="ngConfirmModal" tabindex="-1" aria-labelledby="ngConfirmTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fs-6 fw-bold" id="ngConfirmTitle">Confirmar acción</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body" id="ngConfirmMessage">¿Desea continuar con esta operación?</div>
+            <div class="modal-footer border-top-0">
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary btn-sm" id="ngConfirmAccept">Confirmar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/webjars/chart.js/4.4.3/dist/chart.umd.js}"></script>
+<script th:src="@{/js/netguard.js}"></script>
+</body>
+</html>

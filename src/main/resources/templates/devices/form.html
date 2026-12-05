@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(${deviceId == null ? 'Registrar dispositivo' : 'Editar dispositivo'}, 'devices', ~{::main})}">
+<body>
+<main>
+    <div class="ng-card" style="max-width: 720px;">
+        <div class="head"><h2 th:text="${deviceId == null ? 'Datos del nuevo dispositivo' : 'Datos del dispositivo'}">Datos</h2></div>
+        <div class="body">
+            <form th:action="${deviceId == null} ? @{/devices} : @{/devices/{id}(id=${deviceId})}" th:object="${deviceForm}" method="post" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label" for="name">Nombre</label>
+                        <input class="form-control" id="name" th:field="*{name}" th:errorclass="is-invalid" maxlength="100" required>
+                        <div class="invalid-feedback" th:errors="*{name}">Error</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="deviceType">Tipo</label>
+                        <select class="form-select" id="deviceType" th:field="*{deviceType}" th:errorclass="is-invalid">
+                            <option th:each="t : ${types}" th:value="${t}" th:text="${t.label}">Tipo</option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{deviceType}">Error</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="ipAddress">Dirección IP (identificador del equipo)</label>
+                        <input class="form-control mono" id="ipAddress" th:field="*{ipAddress}" th:errorclass="is-invalid" placeholder="192.168.x.x" required>
+                        <div class="invalid-feedback" th:errors="*{ipAddress}">Error</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="macAddress">Dirección MAC <span class="text-muted fw-normal">(opcional)</span></label>
+                        <input class="form-control mono" id="macAddress" th:field="*{macAddress}" th:errorclass="is-invalid" placeholder="AA:BB:CC:DD:EE:FF">
+                        <div class="invalid-feedback" th:errors="*{macAddress}">Error</div>
+                    </div>
+                </div>
+                <div class="mt-4 d-flex gap-2">
+                    <button class="btn btn-primary" type="submit">Guardar</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/devices}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Respuesta y acciones', 'actions', ~{::main})}">
+<body>
+<main>
+    <div class="row g-3 mb-3" th:if="${isAdmin}">
+        <div class="col-lg-6">
+            <div class="ng-card h-100">
+                <div class="head"><h2>Solicitar aislamiento (simulado)</h2></div>
+                <div class="body">
+                    <form th:action="@{/actions/isolate}" method="post" data-confirm="¿Registrar solicitud de aislamiento SIMULADO para el dispositivo seleccionado?">
+                        <div class="mb-3">
+                            <label class="form-label" for="deviceId">Dispositivo disponible</label>
+                            <select class="form-select" id="deviceId" name="deviceId" required>
+                                <option value="" disabled selected>Seleccione un dispositivo…</option>
+                                <option th:each="d : ${devices}" th:unless="${isolation[d.id]}" th:value="${d.id}"
+                                        th:text="${d.name + ' (' + d.ipAddress + ')'}">Equipo</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="reason">Motivo de la respuesta</label>
+                            <input class="form-control" id="reason" name="reason" maxlength="500" placeholder="Ej. Tráfico sospechoso detectado" required>
+                        </div>
+                        <button class="btn btn-danger" type="submit">Registrar aislamiento simulado</button>
+                    </form>
+                    <p class="form-hint mt-3 mb-0">Modo laboratorio: solo se registra la solicitud en PostgreSQL; no se modifican firewalls ni interfaces reales.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="ng-card h-100">
+                <div class="head"><h2>Dispositivos aislados actualmente</h2></div>
+                <div class="body">
+                    <th:block th:each="d : ${devices}" th:if="${isolation[d.id]}">
+                        <form th:action="@{/actions/{id}/release(id=${d.id})}" method="post" class="d-flex gap-2 align-items-center mb-2 p-2 rounded-3 bg-light border"
+                              data-confirm="¿Registrar la liberación del dispositivo?">
+                            <div class="flex-grow-1">
+                                <strong th:text="${d.name}">Equipo</strong><br>
+                                <span class="mono small text-muted" th:text="${d.ipAddress}">ip</span>
+                            </div>
+                            <input class="form-control form-control-sm w-50" name="reason" maxlength="500" placeholder="Motivo (opcional)">
+                            <button class="btn btn-sm btn-success" type="submit">Liberar</button>
+                        </form>
+                    </th:block>
+                    <div class="empty-state py-3" th:unless="${isolation.containsValue(true)}">
+                        <div class="title">Ningún dispositivo aislado</div>
+                        <p class="mb-0">Todos los equipos se encuentran operando con normalidad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ng-card">
+        <div class="head">
+            <h2>Historial de acciones</h2>
+            <form th:action="@{/actions}" method="get" class="d-flex gap-2 align-items-center">
+                <select class="form-select form-select-sm" name="actionType" aria-label="Filtrar por acción">
+                    <option value="">Todas las acciones</option>
+                    <option th:each="t : ${actionTypes}" th:value="${t}" th:text="${t.label}" th:selected="${t == actionType}">Tipo</option>
+                </select>
+                <button class="btn btn-sm btn-outline-primary" type="submit">Filtrar</button>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table class="table ng-table">
+                <thead><tr><th>Fecha</th><th>Acción</th><th>Dispositivo</th><th>Alerta</th><th>Motivo</th><th>Usuario</th><th>Modo</th></tr></thead>
+                <tbody>
+                <tr th:each="a : ${actions}">
+                    <td th:text="${@fmt.dateTime(a.createdAt)}" class="text-nowrap">fecha</td>
+                    <td><span th:replace="~{fragments :: actionType(${a.actionType})}"></span></td>
+                    <td th:text="${a.device != null ? a.device.name + ' (' + a.device.ipAddress + ')' : '—'}">equipo</td>
+                    <td>
+                        <a th:if="${a.alert != null}" th:href="@{/alerts/{id}(id=${a.alert.id})}" th:text="'#' + ${a.alert.id}">#1</a>
+                        <span th:if="${a.alert == null}">—</span>
+                    </td>
+                    <td th:text="${a.reason}" style="min-width: 220px;">motivo</td>
+                    <td th:text="${a.performedBy != null ? a.performedBy.username : 'sistema'}">usuario</td>
+                    <td><span class="badge-ng src-simulated" th:if="${a.simulated}">Simulada</span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(actions)}">
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <div class="title">Sin acciones registradas</div>
+                            <p class="mb-0">Los cambios de estado en alertas y solicitudes de aislamiento aparecerán en este historial.</p>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

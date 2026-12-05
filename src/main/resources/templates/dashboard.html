@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Dashboard de Seguridad', 'dashboard', ~{::main})}">
+<body>
+<main>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 mb-3">
+        <div class="col">
+            <div class="ng-card kpi kpi-navy">
+                <div class="kpi-top"><span class="label">Dispositivos</span></div>
+                <div class="value" data-kpi="totalDevices" th:text="${stats.totalDevices}">0</div>
+                <div class="hint">Registrados en inventario</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="ng-card kpi kpi-ok">
+                <div class="kpi-top"><span class="label">Activos</span></div>
+                <div class="value" data-kpi="activeDevices" th:text="${stats.activeDevices}">0</div>
+                <div class="hint">Monitoreo habilitado</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="ng-card kpi">
+                <div class="kpi-top"><span class="label">Eventos recibidos</span></div>
+                <div class="value" data-kpi="totalEvents" th:text="${stats.totalEvents}">0</div>
+                <div class="hint">Suricata: <span data-kpi="suricataEvents" th:text="${stats.suricataEvents}">0</span> · Simulados: <span data-kpi="simulatedEvents" th:text="${stats.simulatedEvents}">0</span></div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="ng-card kpi kpi-navy">
+                <div class="kpi-top"><span class="label">Alertas generadas</span></div>
+                <div class="value" data-kpi="totalAlerts" th:text="${stats.totalAlerts}">0</div>
+                <div class="hint">Resueltas: <span data-kpi="resolvedAlerts" th:text="${stats.resolvedAlerts}">0</span></div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="ng-card kpi kpi-danger">
+                <div class="kpi-top"><span class="label">Alertas críticas</span></div>
+                <div class="value text-danger" data-kpi="criticalAlerts" th:text="${stats.criticalAlerts}">0</div>
+                <div class="hint">Prioridad máxima</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="ng-card kpi kpi-warn">
+                <div class="kpi-top"><span class="label">Alertas pendientes</span></div>
+                <div class="value" data-kpi="pendingAlerts" th:text="${stats.pendingAlerts}">0</div>
+                <div class="hint">Nuevas (<span data-kpi="newAlerts" th:text="${stats.newAlerts}">0</span>) + En revisión</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-lg-8">
+            <div class="ng-card h-100">
+                <div class="head">
+                    <h2>Eventos por periodo</h2>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Periodo">
+                        <button type="button" class="btn btn-outline-primary" data-days="1">24 h</button>
+                        <button type="button" class="btn btn-outline-primary active" data-days="7">7 días</button>
+                        <button type="button" class="btn btn-outline-primary" data-days="30">30 días</button>
+                    </div>
+                </div>
+                <div class="body"><div class="chart-box"><canvas id="eventsChart"></canvas></div></div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="ng-card h-100">
+                <div class="head"><h2>Alertas por gravedad</h2></div>
+                <div class="body">
+                    <div class="chart-box"><canvas id="severityChart"></canvas></div>
+                    <p id="severityEmpty" class="empty d-none mb-0 pb-0">Aún no hay alertas generadas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-lg-7">
+            <div class="ng-card h-100">
+                <div class="head"><h2>Evolución de incidentes</h2></div>
+                <div class="body"><div class="chart-box"><canvas id="incidentsChart"></canvas></div></div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="ng-card h-100">
+                <div class="head"><h2>Distribución de tipos de eventos</h2></div>
+                <div class="body">
+                    <div class="chart-box"><canvas id="eventTypesChart"></canvas></div>
+                    <p id="eventTypesEmpty" class="empty d-none mb-0 pb-0">Aún no hay eventos registrados.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-xl-6">
+            <div class="ng-card h-100">
+                <div class="head">
+                    <h2>Últimos eventos registrados</h2>
+                    <a class="btn btn-sm btn-outline-primary" th:href="@{/events}">Ver todos</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table ng-table">
+                        <thead><tr><th>Fecha</th><th>Fuente</th><th>Tipo</th><th>Origen</th><th>Destino</th></tr></thead>
+                        <tbody>
+                        <tr th:each="e : ${latestEvents}">
+                            <td th:text="${@fmt.dateTime(e.eventTime)}" class="text-nowrap">fecha</td>
+                            <td><span th:replace="~{fragments :: source(${e.source})}"></span></td>
+                            <td class="mono" th:text="${e.eventType}">flow</td>
+                            <td class="mono" th:text="${e.srcIp}">0.0.0.0</td>
+                            <td class="mono" th:text="${e.destIp != null ? e.destIp + (e.destPort != null ? ':' + e.destPort : '') : '—'}">0.0.0.0</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(latestEvents)}">
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <div class="title">Sin eventos registrados</div>
+                                    <p>Importe un archivo EVE JSON de Suricata o ejecute el simulador para iniciar el análisis.</p>
+                                    <a class="btn btn-sm btn-primary me-1" th:href="@{/import}">Importar EVE JSON</a>
+                                    <a class="btn btn-sm btn-outline-primary" th:href="@{/simulator}">Simulador</a>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="ng-card h-100">
+                <div class="head">
+                    <h2>Últimas alertas generadas</h2>
+                    <a class="btn btn-sm btn-outline-primary" th:href="@{/alerts}">Ver todas</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table ng-table">
+                        <thead><tr><th>Fecha</th><th>Regla</th><th>Gravedad</th><th>Estado</th><th></th></tr></thead>
+                        <tbody>
+                        <tr th:each="a : ${latestAlerts}" th:classappend="${a.severity.name() == 'CRITICAL' ? 'alert-row-critical' : (a.severity.name() == 'HIGH' ? 'alert-row-high' : '')}">
+                            <td th:text="${@fmt.dateTime(a.createdAt)}" class="text-nowrap">fecha</td>
+                            <td th:text="${a.rule.name}">regla</td>
+                            <td><span th:replace="~{fragments :: sev(${a.severity})}"></span></td>
+                            <td><span th:replace="~{fragments :: alertStatus(${a.status})}"></span></td>
+                            <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/alerts/{id}(id=${a.id})}">Detalle</a></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(latestAlerts)}">
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <div class="title">Sin alertas activas</div>
+                                    <p>Cuando el motor de detección identifique una regla coincidente aparecerá aquí.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

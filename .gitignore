@@ -1,0 +1,13 @@
+target/
+.env
+*.log
+.idea/
+*.iml
+.vscode/
+.metadata/
+.classpath
+.project
+.settings/
+*.class
+HELP.md
+docs/

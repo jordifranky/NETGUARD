@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Eventos de red', 'events', ~{::main})}">
+<body>
+<main>
+    <div class="ng-card mb-3">
+        <div class="body">
+            <form th:action="@{/events}" method="get" class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label" for="q">Buscar</label>
+                    <input class="form-control" id="q" name="q" th:value="${q}" placeholder="IP origen/destino, firma o proto...">
+                </div>
+                <div class="col-sm-4 col-md-2">
+                    <label class="form-label" for="source">Fuente</label>
+                    <select class="form-select" id="source" name="source">
+                        <option value="">Todas</option>
+                        <option th:each="s : ${sources}" th:value="${s}" th:text="${s.label}" th:selected="${s == source}">Fuente</option>
+                    </select>
+                </div>
+                <div class="col-sm-4 col-md-2">
+                    <label class="form-label" for="eventType">Tipo</label>
+                    <select class="form-select" id="eventType" name="eventType">
+                        <option value="">Todos</option>
+                        <option th:each="t : ${eventTypes}" th:value="${t}" th:text="${t}" th:selected="${t == eventType}">flow</option>
+                    </select>
+                </div>
+                <div class="col-sm-4 col-md-2">
+                    <label class="form-label" for="severity">Gravedad</label>
+                    <select class="form-select" id="severity" name="severity">
+                        <option value="">Todas</option>
+                        <option th:each="s : ${severities}" th:value="${s}" th:text="${s.label}" th:selected="${s == severity}">Gravedad</option>
+                    </select>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label" for="srcIp">IP de origen exacta</label>
+                    <input class="form-control mono" id="srcIp" name="srcIp" th:value="${srcIp}" placeholder="Ej. 203.0.113.50">
+                </div>
+                <div class="col-12 d-flex gap-2 mt-2">
+                    <button class="btn btn-primary btn-sm" type="submit">Aplicar filtros</button>
+                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/events}">Limpiar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="ng-card">
+        <div class="head">
+            <h2>Eventos registrados <span class="text-muted fw-normal" th:text="'(' + ${page.totalElements} + ')'">(0)</span></h2>
+            <div class="d-flex gap-2">
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/import}">Importar EVE JSON</a>
+                <a class="btn btn-sm btn-outline-secondary" th:href="@{/simulator}">Simulador</a>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table ng-table">
+                <thead><tr><th>Fecha</th><th>Fuente</th><th>Tipo</th><th>Origen</th><th>Destino</th><th>Proto.</th><th>Firma</th><th>Gravedad</th><th class="text-end">JSON</th></tr></thead>
+                <tbody>
+                <tr th:each="e : ${page.content}">
+                    <td th:text="${@fmt.dateTime(e.eventTime)}" class="text-nowrap">fecha</td>
+                    <td><span th:replace="~{fragments :: source(${e.source})}"></span></td>
+                    <td class="mono" th:text="${e.eventType}">flow</td>
+                    <td class="mono text-nowrap" th:text="${e.srcIp + (e.srcPort != null ? ':' + e.srcPort : '')}">0.0.0.0</td>
+                    <td class="mono text-nowrap" th:text="${e.destIp != null ? e.destIp + (e.destPort != null ? ':' + e.destPort : '') : '—'}">0.0.0.0</td>
+                    <td th:text="${e.protocol != null ? e.protocol : '—'}">TCP</td>
+                    <td th:text="${e.signature != null ? e.signature : '—'}">firma</td>
+                    <td><span th:replace="~{fragments :: sev(${e.severity})}"></span></td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-json-view="true"
+                                th:attr="data-raw-json=${e.rawJson},data-event-meta=${'Evento #' + e.id + ' · ' + e.source.label + ' · ' + @fmt.dateTime(e.eventTime)}">
+                            Ver JSON
+                        </button>
+                    </td>
+                </tr>
+                <tr th:if="${page.empty}">
+                    <td colspan="9">
+                        <div class="empty-state">
+                            <div class="title">No hay eventos para los filtros seleccionados</div>
+                            <p>Importe un archivo EVE JSON de Suricata o utilice el simulador para generar tráfico de prueba.</p>
+                            <a class="btn btn-sm btn-primary me-1" th:href="@{/import}">Importar EVE JSON</a>
+                            <a class="btn btn-sm btn-outline-primary" th:href="@{/simulator}">Ir al simulador</a>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="body py-2 d-flex justify-content-between align-items-center" th:if="${page.totalPages > 1}">
+            <small class="text-muted" th:text="'Página ' + ${page.number + 1} + ' de ' + ${page.totalPages}">Página</small>
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item" th:classappend="${page.first} ? 'disabled'">
+                    <a class="page-link" th:href="@{/events(page=${page.number - 1}, source=${source}, srcIp=${srcIp}, eventType=${eventType}, severity=${severity}, q=${q})}">Anterior</a>
+                </li>
+                <li class="page-item" th:classappend="${page.last} ? 'disabled'">
+                    <a class="page-link" th:href="@{/events(page=${page.number + 1}, source=${source}, srcIp=${srcIp}, eventType=${eventType}, severity=${severity}, q=${q})}">Siguiente</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ngJsonModal" tabindex="-1" aria-labelledby="ngJsonModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-light">
+                    <div>
+                        <h5 class="modal-title fs-6 fw-bold mb-0" id="ngJsonModalTitle">Información original del evento</h5>
+                        <small class="text-muted" id="ngJsonModalMeta"></small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <pre class="json-box mb-0" id="ngJsonModalBody">{}</pre>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-outline-primary btn-sm" data-copy-target="ngJsonModalBody">Copiar JSON</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Simulador de eventos', 'simulator', ~{::main})}">
+<body>
+<main>
+    <div class="alert alert-success d-flex justify-content-between align-items-center flex-wrap gap-2" th:if="${outcome}">
+        <div>
+            Se crearon <strong th:text="${outcome.eventsCreated}">0</strong> evento(s) simulado(s) y se generaron
+            <strong th:text="${outcome.alertsGenerated}">0</strong> alerta(s).
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-success" th:href="@{/events(source=SIMULATED)}">Ver eventos</a>
+            <a class="btn btn-sm btn-success" th:href="@{/alerts}">Ver alertas</a>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <div class="ng-card">
+                <div class="head">
+                    <h2>Generar evento de prueba</h2>
+                    <span class="badge-ng src-simulated">Fuente: SIMULATED</span>
+                </div>
+                <div class="body">
+                    <form th:action="@{/simulator}" th:object="${simulatedEventForm}" method="post" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="srcIp">IP de origen</label>
+                                <input class="form-control mono" id="srcIp" th:field="*{srcIp}" th:errorclass="is-invalid" placeholder="203.0.113.50">
+                                <div class="invalid-feedback" th:errors="*{srcIp}">Error</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="destIp">IP de destino</label>
+                                <input class="form-control mono" id="destIp" th:field="*{destIp}" th:errorclass="is-invalid" placeholder="192.0.2.10">
+                                <div class="invalid-feedback" th:errors="*{destIp}">Error</div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="srcPort">Puerto origen</label>
+                                <input class="form-control" id="srcPort" type="number" min="0" max="65535" th:field="*{srcPort}" th:errorclass="is-invalid">
+                                <div class="invalid-feedback" th:errors="*{srcPort}">Error</div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="destPort">Puerto destino</label>
+                                <input class="form-control" id="destPort" type="number" min="0" max="65535" th:field="*{destPort}" th:errorclass="is-invalid">
+                                <div class="invalid-feedback" th:errors="*{destPort}">Error</div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="protocol">Protocolo</label>
+                                <select class="form-select" id="protocol" th:field="*{protocol}">
+                                    <option value="TCP">TCP</option><option value="UDP">UDP</option><option value="ICMP">ICMP</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="eventType">Tipo de evento</label>
+                                <select class="form-select" id="eventType" th:field="*{eventType}">
+                                    <option value="flow">flow</option><option value="alert">alert</option>
+                                    <option value="dns">dns</option><option value="http">http</option><option value="tls">tls</option>
+                                </select>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label" for="signature">Firma <span class="text-muted fw-normal">(opcional, para eventos alert)</span></label>
+                                <input class="form-control" id="signature" th:field="*{signature}" th:errorclass="is-invalid" maxlength="255">
+                                <div class="invalid-feedback" th:errors="*{signature}">Error</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="severity">Gravedad</label>
+                                <select class="form-select" id="severity" th:field="*{severity}">
+                                    <option th:each="s : ${severities}" th:value="${s}" th:text="${s.label}">Gravedad</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="count">Cantidad de eventos</label>
+                                <input class="form-control" id="count" type="number" min="1" max="200" th:field="*{count}" th:errorclass="is-invalid">
+                                <div class="invalid-feedback" th:errors="*{count}">Error</div>
+                            </div>
+                            <div class="col-md-8 d-flex align-items-end">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="incrementDestPort" th:field="*{incrementDestPort}">
+                                    <label class="form-check-label" for="incrementDestPort">Incrementar el puerto de destino en cada evento (barrido de puertos)</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4"><button class="btn btn-primary" type="submit">Generar y evaluar reglas</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="ng-card">
+                <div class="head"><h2>Plantillas rápidas</h2></div>
+                <div class="body d-grid gap-2">
+                    <p class="form-hint mb-1">Rellenan el formulario para probar cada regla. Luego pulse «Generar y evaluar reglas».</p>
+                    <button type="button" class="btn btn-outline-primary text-start"
+                            data-preset='{"srcIp":"203.0.113.50","destIp":"192.0.2.10","srcPort":"44321","destPort":"1","protocol":"TCP","eventType":"flow","signature":"","severity":"LOW","count":"15","incrementDestPort":true}'>
+                        <strong>Posible escaneo de puertos</strong><br><small>15 eventos a puertos 1–15</small>
+                    </button>
+                    <button type="button" class="btn btn-outline-primary text-start"
+                            data-preset='{"srcIp":"203.0.113.50","destIp":"192.0.2.10","srcPort":"44321","destPort":"80","protocol":"TCP","eventType":"flow","signature":"","severity":"LOW","count":"25","incrementDestPort":false}'>
+                        <strong>Conexiones repetitivas</strong><br><small>25 eventos al mismo puerto</small>
+                    </button>
+                    <button type="button" class="btn btn-outline-primary text-start"
+                            data-preset='{"srcIp":"203.0.113.50","destIp":"198.51.100.20","srcPort":"51000","destPort":"445","protocol":"TCP","eventType":"alert","signature":"Intento de acceso SMB (simulado)","severity":"HIGH","count":"1","incrementDestPort":false}'>
+                        <strong>Alerta tipo Suricata</strong><br><small>1 evento de tipo alert</small>
+                    </button>
+                    <p class="form-hint mt-2 mb-0">Los umbrales se configuran en <em>Configuración</em>. Estos eventos se marcan como SIMULATED y pasan por el mismo motor de reglas que Suricata.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

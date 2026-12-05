@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Configuración básica', 'settings', ~{::main})}">
+<body>
+<main>
+    <div class="ng-card mb-3">
+        <div class="head"><h2>Reglas de detección y umbrales</h2></div>
+        <div class="table-responsive">
+            <table class="table ng-table">
+                <thead><tr><th>Regla</th><th>Habilitada</th><th>Gravedad</th><th>Umbral</th><th>Ventana (s)</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${rules}">
+                    <td style="min-width: 280px;">
+                        <strong th:text="${r.name}">Regla</strong> <span class="mono small text-muted" th:text="${r.code}"></span><br>
+                        <small class="text-muted" th:text="${r.description}">desc</small>
+                    </td>
+                    <td colspan="5" class="p-0">
+                        <form th:action="@{/settings/rules/{id}(id=${r.id})}" method="post" class="row g-2 align-items-center m-0 p-2">
+                            <div class="col-auto"><div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="enabled" value="true" th:checked="${r.enabled}" th:id="'en' + ${r.id}">
+                                <label class="form-check-label" th:for="'en' + ${r.id}">Activa</label></div></div>
+                            <div class="col-auto"><select class="form-select form-select-sm" name="severity" aria-label="Gravedad">
+                                <option th:each="s : ${severities}" th:value="${s}" th:text="${s.label}" th:selected="${s == r.severity}">Gravedad</option></select></div>
+                            <div class="col-auto" th:if="${r.usesThreshold()}"><input class="form-control form-control-sm" style="width: 90px;" type="number" min="1" name="threshold" th:value="${r.threshold}" aria-label="Umbral" required></div>
+                            <div class="col-auto" th:if="${r.usesThreshold()}"><input class="form-control form-control-sm" style="width: 90px;" type="number" min="1" name="windowSeconds" th:value="${r.windowSeconds}" aria-label="Ventana" required></div>
+                            <div class="col-auto" th:unless="${r.usesThreshold()}"><small class="text-muted">Sin umbral (regla por evento)</small></div>
+                            <div class="col-auto ms-auto"><button class="btn btn-sm btn-primary" type="submit">Guardar</button></div>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="ng-card">
+        <div class="head"><h2>Parámetros del sistema (solo lectura)</h2></div>
+        <div class="body small">
+            <dl class="row mb-0">
+                <dt class="col-sm-4 text-muted">Tamaño máximo de archivo EVE</dt><dd class="col-sm-8"><span th:text="${maxSizeMb}">10</span> MB</dd>
+                <dt class="col-sm-4 text-muted">Máximo de líneas por importación</dt><dd class="col-sm-8" th:text="${maxLines}">50000</dd>
+                <dt class="col-sm-4 text-muted">Credenciales y base de datos</dt><dd class="col-sm-8">Configuradas por variables de entorno (ver <code>.env.example</code>).</dd>
+                <dt class="col-sm-4 text-muted">Acciones de respuesta</dt><dd class="col-sm-8">Simuladas: no ejecutan comandos sobre el sistema operativo ni sobre la red.</dd>
+            </dl>
+        </div>
+    </div>
+</main>
+</body>
+</html>

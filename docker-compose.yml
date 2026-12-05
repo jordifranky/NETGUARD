@@ -1,0 +1,22 @@
+# PostgreSQL local (uso: docker compose --env-file .env up -d)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: netguard-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: netguard_db
+      POSTGRES_USER: ${NETGUARD_DB_USER:?Defina NETGUARD_DB_USER en .env}
+      POSTGRES_PASSWORD: ${NETGUARD_DB_PASSWORD:?Defina NETGUARD_DB_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - netguard_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d netguard_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  netguard_pgdata:

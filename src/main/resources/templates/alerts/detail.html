@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(${'Alerta #' + alert.id}, 'alerts', ~{::main})}">
+<body>
+<main>
+    <div class="mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <a class="btn btn-outline-secondary btn-sm" th:href="@{/alerts}">← Volver al listado de alertas</a>
+        <div class="d-flex gap-2 align-items-center">
+            <span th:replace="~{fragments :: sev(${alert.severity})}"></span>
+            <span th:replace="~{fragments :: alertStatus(${alert.status})}"></span>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="ng-card mb-3">
+                <div class="head">
+                    <h2 th:text="${alert.rule.name}">Regla</h2>
+                    <span class="mono small text-muted" th:text="${alert.rule.code}">CODE</span>
+                </div>
+                <div class="body">
+                    <p class="fw-semibold fs-6" th:text="${alert.description}">Descripción</p>
+                    <dl class="row mb-0 small">
+                        <dt class="col-sm-4 text-muted">Identificador</dt><dd class="col-sm-8 mono" th:text="'#' + ${alert.id}">#1</dd>
+                        <dt class="col-sm-4 text-muted">Generada</dt><dd class="col-sm-8" th:text="${@fmt.dateTime(alert.createdAt)}">fecha</dd>
+                        <dt class="col-sm-4 text-muted">Última actualización</dt><dd class="col-sm-8" th:text="${@fmt.dateTime(alert.updatedAt)}">fecha</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="ng-card">
+                <div class="head">
+                    <h2>Evento relacionado #<span th:text="${event.id}">1</span></h2>
+                    <span th:replace="~{fragments :: source(${event.source})}"></span>
+                </div>
+                <div class="body">
+                    <dl class="row small">
+                        <dt class="col-sm-4 text-muted">Fecha del evento</dt><dd class="col-sm-8" th:text="${@fmt.dateTime(event.eventTime)}">fecha</dd>
+                        <dt class="col-sm-4 text-muted">Tipo</dt><dd class="col-sm-8 mono" th:text="${event.eventType}">flow</dd>
+                        <dt class="col-sm-4 text-muted">Origen</dt><dd class="col-sm-8 mono" th:text="${event.srcIp + (event.srcPort != null ? ':' + event.srcPort : '')}">0.0.0.0</dd>
+                        <dt class="col-sm-4 text-muted">Destino</dt><dd class="col-sm-8 mono" th:text="${event.destIp != null ? event.destIp + (event.destPort != null ? ':' + event.destPort : '') : '—'}">0.0.0.0</dd>
+                        <dt class="col-sm-4 text-muted">Protocolo</dt><dd class="col-sm-8" th:text="${event.protocol != null ? event.protocol : '—'}">TCP</dd>
+                        <dt class="col-sm-4 text-muted">Firma</dt><dd class="col-sm-8" th:text="${event.signature != null ? event.signature : '—'}">firma</dd>
+                    </dl>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-semibold">Información original del evento (EVE JSON)</span>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-target="alertRawJson">Copiar JSON</button>
+                    </div>
+                    <pre class="json-box mb-0" id="alertRawJson" th:text="${event.rawJson}">{}</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="ng-card mb-3">
+                <div class="head"><h2>Gestión de estado</h2></div>
+                <div class="body">
+                    <form th:action="@{/alerts/{id}/status(id=${alert.id})}" method="post" class="d-flex gap-2">
+                        <select class="form-select" name="status" aria-label="Nuevo estado">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${s == alert.status}">Estado</option>
+                        </select>
+                        <button class="btn btn-primary" type="submit">Actualizar</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="ng-card mb-3">
+                <div class="head"><h2>Dispositivos involucrados</h2></div>
+                <div class="body">
+                    <div class="empty-state py-3" th:if="${#lists.isEmpty(involvedDevices)}">
+                        <div class="title">Sin coincidencias en inventario</div>
+                        <p class="mb-0">Ningún dispositivo registrado coincide con la IP de origen o destino del evento.</p>
+                    </div>
+                    <div th:each="d : ${involvedDevices}" class="border rounded-3 p-3 mb-2 bg-light">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <strong th:text="${d.name}">Equipo</strong><br>
+                                <span class="mono small text-muted" th:text="${d.ipAddress}">0.0.0.0</span>
+                            </div>
+                            <span th:if="${isolation[d.id]}" class="badge-ng st-isolated">Aislado (simulado)</span>
+                        </div>
+                        <div th:if="${isAdmin}" class="mt-2">
+                            <form th:unless="${isolation[d.id]}" th:action="@{/actions/isolate}" method="post"
+                                  data-confirm="¿Registrar solicitud de aislamiento SIMULADO para este dispositivo?">
+                                <input type="hidden" name="deviceId" th:value="${d.id}">
+                                <input type="hidden" name="alertId" th:value="${alert.id}">
+                                <input type="hidden" name="returnTo" value="alert">
+                                <input class="form-control form-control-sm mb-2" name="reason" maxlength="500" required placeholder="Motivo del aislamiento">
+                                <button class="btn btn-sm btn-danger" type="submit">Solicitar aislamiento</button>
+                            </form>
+                            <form th:if="${isolation[d.id]}" th:action="@{/actions/{id}/release(id=${d.id})}" method="post"
+                                  data-confirm="¿Registrar la liberación del dispositivo?">
+                                <input type="hidden" name="alertId" th:value="${alert.id}">
+                                <input type="hidden" name="returnTo" value="alert">
+                                <input class="form-control form-control-sm mb-2" name="reason" maxlength="500" placeholder="Motivo de la liberación (opcional)">
+                                <button class="btn btn-sm btn-success" type="submit">Liberar dispositivo</button>
+                            </form>
+                        </div>
+                    </div>
+                    <p class="form-hint mb-0 mt-2">Las acciones de aislamiento son simuladas y reversibles; no ejecutan bloqueos reales.</p>
+                </div>
+            </div>
+
+            <div class="ng-card">
+                <div class="head"><h2>Historial de la alerta</h2></div>
+                <div class="body">
+                    <div th:if="${#lists.isEmpty(history)}" class="text-center text-muted small py-2">
+                        Sin acciones registradas sobre esta alerta.
+                    </div>
+                    <div th:each="h : ${history}" class="timeline-item small">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span th:replace="~{fragments :: actionType(${h.actionType})}"></span>
+                            <span class="text-muted" th:text="${@fmt.dateTime(h.createdAt)}">fecha</span>
+                        </div>
+                        <div th:if="${h.device != null}" class="fw-semibold" th:text="${h.device.name + ' (' + h.device.ipAddress + ')'}">equipo</div>
+                        <div th:text="${h.reason}">motivo</div>
+                        <div class="text-muted" th:text="'Por: ' + ${h.performedBy != null ? h.performedBy.username : 'sistema'}">usuario</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

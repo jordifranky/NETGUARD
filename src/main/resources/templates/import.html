@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Importación de EVE JSON', 'import', ~{::main})}">
+<body>
+<main>
+    <div class="row g-3">
+        <div class="col-lg-5">
+            <div class="ng-card h-100">
+                <div class="head"><h2>Cargar archivo EVE JSON (Suricata)</h2></div>
+                <div class="body">
+                    <p class="text-muted small">
+                        Suba un archivo <strong>eve.json</strong> (formato JSON Lines, un evento por línea) generado por Suricata.
+                        Cada evento válido se normaliza, se guarda en PostgreSQL y se evalúa con el motor de detección.
+                        Reimportar el mismo archivo no crea duplicados.
+                    </p>
+                    <form th:action="@{/import}" method="post" enctype="multipart/form-data">
+                        <div class="dropzone mb-3" id="eveDropzone">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" class="mb-2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                            </svg>
+                            <div class="fw-semibold mb-2">Arrastre su archivo aquí o selecciónelo</div>
+                            <input class="form-control" id="eveFileInput" type="file" name="file" accept=".json,.jsonl,.log" required>
+                            <div class="form-hint mt-2" id="eveFileName">Extensiones permitidas: .json, .jsonl, .log · Máximo 10 MB y 50 000 líneas</div>
+                        </div>
+                        <button class="btn btn-primary w-100" type="submit">Importar y analizar eventos</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="ng-card h-100" th:if="${result}">
+                <div class="head">
+                    <h2>Resultado de importación</h2>
+                    <span class="mono small text-muted" th:text="${result.fileName}">archivo</span>
+                </div>
+                <div class="body">
+                    <div class="row row-cols-2 row-cols-md-5 g-2 mb-3 text-center">
+                        <div class="col">
+                            <div class="border rounded-3 p-2 bg-light">
+                                <div class="small text-muted">Procesados</div>
+                                <div class="fs-4 fw-bold" th:text="${result.totalLines}">0</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="border rounded-3 p-2" style="background: #dcfce7;">
+                                <div class="small text-success fw-semibold">Importados</div>
+                                <div class="fs-4 fw-bold text-success" th:text="${result.imported}">0</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="border rounded-3 p-2 bg-light">
+                                <div class="small text-muted">Duplicados</div>
+                                <div class="fs-4 fw-bold" th:text="${result.duplicates}">0</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="border rounded-3 p-2" style="background: #fee2e2;">
+                                <div class="small text-danger fw-semibold">Rechazados</div>
+                                <div class="fs-4 fw-bold text-danger" th:text="${result.rejected()}">0</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="border rounded-3 p-2" style="background: #eff6ff;">
+                                <div class="small text-primary fw-semibold">Alertas</div>
+                                <div class="fs-4 fw-bold text-primary" th:text="${result.alertsGenerated}">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="small text-muted mb-3">
+                        Detalle de rechazados: <strong th:text="${result.invalid}">0</strong> línea(s) inválida(s) y
+                        <strong th:text="${result.ignored}">0</strong> registro(s) sin IP de origen o marca de tiempo (por ejemplo, <code>stats</code>).
+                    </div>
+
+                    <div class="alert alert-warning small" th:if="${!#lists.isEmpty(result.errors)}">
+                        <strong>Primeros errores detectados:</strong>
+                        <ul class="mb-0 mt-1 ps-3">
+                            <li th:each="m : ${result.errors}" th:text="${m}">error</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-sm btn-primary" th:href="@{/events(source=SURICATA)}">Consultar eventos de Suricata</a>
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/alerts}">Ver alertas generadas</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ng-card h-100" th:unless="${result}">
+                <div class="head"><h2>Campos EVE JSON procesados</h2></div>
+                <div class="body small text-muted">
+                    <p>El analizador extrae los siguientes campos estándar de Suricata manteniendo el JSON original completo:</p>
+                    <ul class="mb-3">
+                        <li><code>timestamp</code> y <code>event_type</code> (<code>alert</code>, <code>flow</code>, <code>dns</code>, <code>http</code>, <code>tls</code>, etc.)</li>
+                        <li><code>src_ip</code>, <code>src_port</code>, <code>dest_ip</code>, <code>dest_port</code>, <code>proto</code></li>
+                        <li><code>alert.signature</code> y <code>alert.severity</code> (mapeo de escala Suricata 1–4 a NETGUARD)</li>
+                    </ul>
+                    <div class="p-3 rounded-3 bg-light border">
+                        <strong>Archivos de prueba incluidos en el repositorio:</strong><br>
+                        <code>samples/eve/eve_lab_ejemplo.json</code> (42 líneas: 41 eventos válidos, 1 registro stats, 5 alertas esperadas)<br>
+                        <code>samples/eve/eve_lineas_invalidas.json</code> (para validar rechazo controlado de líneas mal formadas)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
