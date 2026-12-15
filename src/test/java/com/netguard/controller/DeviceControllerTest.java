@@ -85,4 +85,37 @@ class DeviceControllerTest {
                 .andExpect(content().string(org.hamcrest.Matchers.not(
                         org.hamcrest.Matchers.containsString("[DEMO] Router de laboratorio"))));
     }
+
+
+    @Test
+    void rejectsEditingToAnotherDevicesIp() throws Exception {
+        Device device = devices.findByIpAddress("198.51.100.20").orElseThrow();
+
+        mvc.perform(post("/devices/{id}", device.getId()).with(csrf())
+                        .param("name", "Cambio no permitido").param("ipAddress", "192.0.2.10")
+                        .param("deviceType", "SERVER"))
+                .andExpect(status().isOk()).andExpect(view().name("devices/form"))
+                .andExpect(model().attributeHasFieldErrors("deviceForm", "ipAddress"));
+
+        assertThat(devices.findById(device.getId()).orElseThrow().getIpAddress()).isEqualTo("198.51.100.20");
+    }
+
+    @Test
+    @WithMockUser(username = "analista-test", roles = "ANALYST")
+    void analystCannotEditOrToggleDevices() throws Exception {
+        Device device = devices.findByIpAddress("198.51.100.20").orElseThrow();
+        String originalName = device.getName();
+        DeviceStatus originalStatus = device.getStatus();
+
+        mvc.perform(post("/devices/{id}", device.getId()).with(csrf())
+                        .param("name", "Cambio no permitido").param("ipAddress", "198.51.100.20")
+                        .param("deviceType", "SERVER"))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/devices/{id}/toggle", device.getId()).with(csrf()))
+                .andExpect(status().isForbidden());
+
+        Device unchanged = devices.findById(device.getId()).orElseThrow();
+        assertThat(unchanged.getName()).isEqualTo(originalName);
+        assertThat(unchanged.getStatus()).isEqualTo(originalStatus);
+    }
 }
