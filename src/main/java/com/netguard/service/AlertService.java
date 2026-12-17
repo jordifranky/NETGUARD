@@ -1,3 +1,4 @@
+
 package com.netguard.service;
 
 import com.netguard.detection.DetectionResult;
@@ -106,6 +107,7 @@ public class AlertService {
         if (previous == newStatus) {
             return alert;
         }
+
         alert.setStatus(newStatus);
         alert.setUpdatedAt(Instant.now());
         alerts.save(alert);
@@ -115,7 +117,9 @@ public class AlertService {
         action.setActionType(ActionType.ALERT_STATUS_CHANGE);
         action.setReason("Estado cambiado de " + previous.getLabel() + " a " + newStatus.getLabel());
         action.setPerformedBy(users.findByUsername(username).orElse(null));
+        action.setSimulated(false);
         actions.save(action);
+
         log.info("Alerta {}: {} -> {} por {}", id, previous, newStatus, username);
         return alert;
     }
