@@ -1,0 +1,9 @@
+
+
+
+
+{"timestamp":"2026-12-16T18:00:01.100000-0500","event_type":"alert","src_ip":"203.0.113.50","src_port":44321,"dest_ip":"192.0.2.10","dest_port":445,"proto":"TCP","alert":{"signature":"LAB SMB acceso sospechoso","severity":2}}
+{"timestamp":"2026-12-16T18:00:05.200000-0500","event_type":"alert","src_ip":"198.51.100.77","src_port":51000,"dest_ip":"192.0.2.10","dest_port":22,"proto":"TCP","alert":{"signature":"LAB SSH intentos repetidos","severity":1}}
+{"timestamp":"2026-12-16T18:00:09.300000-0500","event_type":"flow","src_ip":"203.0.113.51","src_port":40001,"dest_ip":"192.0.2.10","dest_port":80,"proto":"TCP"}
+{"timestamp":"2026-12-16T18:00:12.400000-0500","event_type":"dns","src_ip":"198.51.100.20","src_port":53211,"dest_ip":"192.0.2.53","dest_port":53,"proto":"UDP"}
+{"timestamp":"2026-12-16T18:00:01.100000-0500","event_type":"alert","src_ip":"203.0.113.50","src_port":44321,"dest_ip":"192.0.2.10","dest_port":445,"proto":"TCP","alert":{"signature":"LAB SMB acceso sospechoso","severity":2}}

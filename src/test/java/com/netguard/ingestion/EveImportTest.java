@@ -137,4 +137,22 @@ class EveImportTest {
                 .isInstanceOf(BusinessException.class)
                 .hasMessageContaining("binario");
     }
+
+    @Test
+    void importsLabMuestraWithOneDuplicate() throws Exception {
+        byte[] data;
+        try (var in = getClass().getResourceAsStream("/eve_lab_muestra.json")) {
+            data = in.readAllBytes();
+        }
+
+        ImportResult result = importService.importFile(
+                new MockMultipartFile("file", "eve_lab_muestra.json", "application/json", data));
+
+        assertThat(result.totalLines()).isEqualTo(5);
+        assertThat(result.imported()).isEqualTo(4);
+        assertThat(result.duplicates()).isEqualTo(1);
+        assertThat(result.invalid()).isZero();
+        assertThat(result.alertsGenerated()).isEqualTo(2);
+        assertThat(events.count()).isEqualTo(4);
+    }
 }
