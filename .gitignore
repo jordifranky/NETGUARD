@@ -10,4 +10,7 @@ target/
 .settings/
 *.class
 HELP.md
-docs/
+docs/*
+!docs/manual_usuario.md
+!docs/manual_usuario.html
+!docs/MANUAL_DE_USUARIO_NETGUARD.pdf

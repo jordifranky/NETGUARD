@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de Usuario · NETGUARD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #101318;
+      --obsidian-soft: #171b22;
+      --ink: #14181f;
+      --ink-700: #3d4450;
+      --muted: #6b665d;
+      --stone: #f3f1ec;
+      --alabaster: #fcfbf9;
+      --recessed: #efece5;
+      --border: #dfdad0;
+      --teal: #0f6b72;
+      --teal-bright: #29a3aa;
+      --teal-soft: #e5f2f2;
+      --teal-border: #b6d9dc;
+      --critical: #881313;
+      --critical-bg: #fceaea;
+      --critical-bd: #f1c1c1;
+      --high: #922e09;
+      --high-bg: #fdf0e6;
+      --high-bd: #f2c9a8;
+      --medium: #714205;
+      --medium-bg: #fbf4dc;
+      --medium-bd: #e8d393;
+      --low: #0c4a6e;
+      --low-bg: #e6f2f8;
+      --low-bd: #b9daec;
+      --ok: #0f5232;
+      --ok-bg: #e6f4ec;
+      --ok-bd: #b4dec6;
+      --neutral: #333a45;
+      --neutral-bg: #ece9e2;
+      --neutral-bd: #d5d0c5;
+      --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --font-sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    @page {
+      size: A4;
+      margin: 16mm 15mm 18mm 15mm;
+    }
+
+    @page :first {
+      margin: 0;
+    }
+
+    html {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Cover Page ────────────────────────────────────────────────────── */
+    .cover {
+      min-height: 100vh;
+      background:
+        radial-gradient(620px 380px at 88% 14%, rgba(15, 107, 114, 0.24), transparent 65%),
+        radial-gradient(500px 320px at 12% 88%, rgba(41, 163, 170, 0.14), transparent 65%),
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(165deg, var(--obsidian-soft) 0%, var(--obsidian) 100%);
+      background-size: auto, auto, 24px 24px, auto;
+      color: #f4f1ea;
+      padding: 56px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .cover-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cover-brand svg {
+      width: 54px;
+      height: 54px;
+      flex: none;
+    }
+
+    .cover-brand-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .cover-brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--teal-bright);
+      margin-top: 4px;
+    }
+
+    .cover-main {
+      margin: 48px 0;
+      max-width: 620px;
+    }
+
+    .cover-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal-bright);
+      border: 1px solid rgba(41, 163, 170, 0.4);
+      background: rgba(15, 107, 114, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin: 0 0 18px;
+    }
+
+    .cover-lead {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #b7bec9;
+      margin: 0;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 24px;
+    }
+
+    .cover-meta-item small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #828b9b;
+      margin-bottom: 4px;
+    }
+
+    .cover-meta-item strong {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f8f6f1;
+    }
+
+    /* ── Document Body Container ───────────────────────────────────────── */
+    .doc-shell {
+      max-width: 920px;
+      margin: 28px auto 48px;
+      background: var(--alabaster);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 46px 48px;
+      box-shadow: 0 10px 30px -12px rgba(16, 19, 24, 0.12);
+    }
+
+    .doc-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .doc-topbar-brand svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .doc-topbar-brand span {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+    }
+
+    .doc-topbar-ref {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* ── Table of Contents ─────────────────────────────────────────────── */
+    .toc-box {
+      background: var(--recessed);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 30px;
+      break-inside: avoid;
+    }
+
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin: 0 0 12px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 12.5px;
+    }
+
+    .toc-grid a {
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      gap: 8px;
+      padding: 3px 0;
+    }
+
+    .toc-grid a:hover { color: var(--teal); }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      color: var(--teal);
+      font-weight: 600;
+      min-width: 24px;
+    }
+
+    /* ── Headings & Copy ───────────────────────────────────────────────── */
+    h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 30px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 20px 0 8px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p { margin: 0 0 10px; color: var(--ink-700); }
+
+    ul, ol {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      color: var(--ink-700);
+    }
+
+    li { margin-bottom: 4px; }
+    strong { color: var(--ink); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--teal);
+      background: var(--recessed);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* ── Callouts & Cards ──────────────────────────────────────────────── */
+    .callout {
+      background: var(--recessed);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--teal);
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin: 14px 0 16px;
+      font-size: 12.8px;
+      color: var(--ink-700);
+      break-inside: avoid;
+    }
+
+    .callout.warn {
+      background: var(--medium-bg);
+      border-color: var(--medium-bd);
+      border-left-color: #a16207;
+      color: var(--medium);
+    }
+
+    .callout strong { color: inherit; }
+
+    .module-card {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 14px 0;
+      break-inside: avoid;
+    }
+
+    .module-card h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .route-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* ── Tables ────────────────────────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 12.4px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    thead th {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: left;
+      color: var(--muted);
+      background: var(--recessed);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 11px;
+    }
+
+    td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-700);
+      vertical-align: top;
+    }
+
+    tr { break-inside: avoid; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    /* ── Editorial Pills ───────────────────────────────────────────────── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .pill-crit { background: var(--critical-bg); color: var(--critical); border-color: var(--critical-bd); }
+    .pill-high { background: var(--high-bg); color: var(--high); border-color: var(--high-bd); }
+    .pill-med { background: var(--medium-bg); color: var(--medium); border-color: var(--medium-bd); }
+    .pill-low { background: var(--low-bg); color: var(--low); border-color: var(--low-bd); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .pill-neu { background: var(--neutral-bg); color: var(--neutral); border-color: var(--neutral-bd); }
+
+    /* ── Workflow SVG Box ──────────────────────────────────────────────── */
+    .flow-box {
+      background: var(--obsidian);
+      border-radius: 10px;
+      padding: 18px 14px;
+      margin: 14px 0 16px;
+      break-inside: avoid;
+    }
+
+    .flow-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .doc-footer {
+      margin-top: 34px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .doc-shell {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: #ffffff;
+      }
+      .cover {
+        min-height: 297mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ PORTADA ══════════════════════════════ -->
+<section class="cover">
+  <div class="cover-brand">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.5 19 18 22 10.5-3 18-11 18-22V10L24 3Z" fill="#0b192c" stroke="#2563eb" stroke-width="2.5"/>
+      <circle cx="24" cy="22" r="3.5" fill="#60a5fa"/>
+      <path d="M16 22a8 8 0 0 1 16 0M11.5 22a12.5 12.5 0 0 1 25 0" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M24 26v8" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="cover-brand-name">NETGUARD</div>
+      <div class="cover-brand-tag">MONITOREO Y SEGURIDAD DE REDES</div>
+    </div>
+  </div>
+
+  <div class="cover-main">
+    <span class="cover-kicker">Documentación Operativa</span>
+    <h1 class="cover-title">Manual de Usuario</h1>
+    <p class="cover-lead">
+      Guía práctica de operación para analistas y administradores de red: gestión de acceso,
+      inventario de equipos, ingesta de eventos, evaluación por reglas, atención de alertas
+      y auditoría de respuesta.
+    </p>
+  </div>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <small>Versión del sistema</small>
+      <strong>0.1.0-CL1</strong>
+    </div>
+    <div class="cover-meta-item">
+      <small>Perfiles cubiertos</small>
+      <strong>Analista · Administrador</strong>
+    </div>
+    <div class="cover-meta-item">
+      <small>Edición</small>
+      <strong>Diciembre 2026</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ CONTENIDO ══════════════════════════════ -->
+<main class="doc-shell">
+  <header class="doc-topbar">
+    <div class="doc-topbar-brand">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 3 6 10v13c0 11 7.5 19 18 22 10.5-3 18-11 18-22V10L24 3Z" fill="#0b192c" stroke="#2563eb" stroke-width="2.5"/>
+        <circle cx="24" cy="22" r="3.5" fill="#60a5fa"/>
+        <path d="M16 22a8 8 0 0 1 16 0M11.5 22a12.5 12.5 0 0 1 25 0" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M24 26v8" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>NETGUARD · MANUAL DE USUARIO</span>
+    </div>
+    <span class="doc-topbar-ref">v0.1.0-CL1</span>
+  </header>
+
+  <nav class="toc-box" aria-label="Índice">
+    <p class="toc-title">Contenido</p>
+    <ol class="toc-grid">
+      <li><a href="#s1"><span class="toc-num">01</span> Propósito y alcance operativo</a></li>
+      <li><a href="#s2"><span class="toc-num">02</span> Acceso y gestión de sesión</a></li>
+      <li><a href="#s3"><span class="toc-num">03</span> Roles y matriz de permisos</a></li>
+      <li><a href="#s4"><span class="toc-num">04</span> Estructura de la interfaz</a></li>
+      <li><a href="#s5"><span class="toc-num">05</span> Dashboard de Seguridad</a></li>
+      <li><a href="#s6"><span class="toc-num">06</span> Guía operativa por módulo</a></li>
+      <li><a href="#s7"><span class="toc-num">07</span> Flujo para atender un incidente</a></li>
+      <li><a href="#s8"><span class="toc-num">08</span> Resolución de problemas frecuentes</a></li>
+      <li><a href="#s9"><span class="toc-num">09</span> Referencia rápida de rutas</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="s1">
+    <h2><span class="sec-num">01</span> Propósito y alcance operativo</h2>
+    <p>
+      NETGUARD es una consola web para el monitoreo y la gestión básica de eventos de seguridad de red en
+      entornos autorizados. Centraliza cuatro tareas operativas:
+    </p>
+    <ol>
+      <li>Mantener un inventario de dispositivos identificados por su dirección IP.</li>
+      <li>Ingerir eventos en formato Suricata EVE JSON o generar tráfico controlado desde un simulador de pruebas.</li>
+      <li>Evaluar cada evento mediante un motor de reglas configurable para emitir y clasificar alertas.</li>
+      <li>Gestionar el ciclo de vida de cada alerta y registrar acciones de respuesta auditadas.</li>
+    </ol>
+    <div class="callout warn">
+      <strong>Alcance del aislamiento:</strong> las acciones de <strong>aislamiento</strong> y <strong>liberación</strong>
+      registradas desde la plataforma son simuladas (<code>simulated = true</code>). Se almacenan en la base de datos
+      para trazabilidad operativa, pero no ejecutan comandos ni modifican firewalls, switches o interfaces físicas.
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <h2><span class="sec-num">02</span> Acceso y gestión de sesión</h2>
+    <h3>2.1 Inicio de sesión</h3>
+    <ol>
+      <li>Abra en su navegador la dirección web de NETGUARD proporcionada por el administrador del sistema. Si no existe una sesión activa, el sistema redirige automáticamente a la pantalla de acceso (<code>/login</code>).</li>
+      <li>Ingrese su <strong>Usuario</strong> y <strong>Contraseña</strong> autorizados.</li>
+      <li>Pulse <strong>Ingresar</strong>.</li>
+    </ol>
+    <p>Al autenticarse correctamente:</p>
+    <ul>
+      <li>La sesión se renueva automáticamente para proteger contra fijación de sesión y la cookie <code>JSESSIONID</code> opera con atributos <code>HttpOnly</code> y <code>SameSite=Lax</code>.</li>
+      <li>El sistema redirige al <strong>Dashboard de Seguridad</strong> (<code>/dashboard</code>).</li>
+      <li>Aparece una notificación breve en la esquina superior derecha indicando su usuario y rol (<em>Bienvenido, &lt;usuario&gt; · Sesión iniciada</em>), que se oculta sola tras 4,5 segundos o al pulsar <code>×</code>.</li>
+    </ul>
+
+    <h3>2.2 Cierre de sesión</h3>
+    <ol>
+      <li>En la esquina superior derecha de la barra de navegación, pulse <strong>Salir</strong>.</li>
+      <li>En el cuadro de confirmación <strong>Cerrar sesión</strong>, elija <strong>Sí, salir</strong> para finalizar o <strong>Cancelar</strong> para continuar trabajando.</li>
+    </ol>
+    <p>Al confirmar, la sesión se invalida en el servidor, se elimina <code>JSESSIONID</code> y el sistema vuelve a <code>/login</code> con el aviso <em>«Sesión cerrada correctamente»</em>.</p>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <h2><span class="sec-num">03</span> Roles y matriz de permisos</h2>
+    <p>El acceso a cada operación se controla mediante dos roles configurados en el sistema:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Operación / Módulo</th>
+          <th>Analista (<code>ANALYST</code>)</th>
+          <th>Administrador (<code>ADMIN</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Ver Dashboard, indicadores y gráficos</td><td><span class="pill pill-ok">Permitido</span></td><td><span class="pill pill-ok">Permitido</span></td></tr>
+        <tr><td>Consultar eventos de red y visor EVE JSON</td><td><span class="pill pill-ok">Permitido</span></td><td><span class="pill pill-ok">Permitido</span></td></tr>
+        <tr><td>Importar archivos EVE JSON (<code>/import</code>)</td><td><span class="pill pill-ok">Permitido</span></td><td><span class="pill pill-ok">Permitido</span></td></tr>
+        <tr><td>Ejecutar simulador de eventos (<code>/simulator</code>)</td><td><span class="pill pill-ok">Permitido</span></td><td><span class="pill pill-ok">Permitido</span></td></tr>
+        <tr><td>Consultar alertas y actualizar su estado</td><td><span class="pill pill-ok">Permitido</span></td><td><span class="pill pill-ok">Permitido</span></td></tr>
+        <tr><td>Consultar inventario de dispositivos</td><td><span class="pill pill-ok">Permitido</span></td><td><span class="pill pill-ok">Permitido</span></td></tr>
+        <tr><td>Registrar, editar, activar o desactivar dispositivos</td><td><span class="pill pill-neu">Restringido</span></td><td><span class="pill pill-ok">Permitido</span></td></tr>
+        <tr><td>Consultar historial de acciones (<code>/actions</code>)</td><td><span class="pill pill-ok">Permitido</span></td><td><span class="pill pill-ok">Permitido</span></td></tr>
+        <tr><td>Solicitar aislamiento simulado o liberar equipos</td><td><span class="pill pill-neu">Restringido</span></td><td><span class="pill pill-ok">Permitido</span></td></tr>
+        <tr><td>Acceder a Configuración y editar reglas (<code>/settings</code>)</td><td><span class="pill pill-neu">Restringido</span></td><td><span class="pill pill-ok">Permitido</span></td></tr>
+      </tbody>
+    </table>
+    <p>Si un usuario con rol <strong>Analista</strong> intenta acceder directamente a una ruta reservada a <strong>Administrador</strong>, el sistema muestra la pantalla <strong>403 · Acceso denegado</strong>.</p>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <h2><span class="sec-num">04</span> Estructura de la interfaz</h2>
+    <ul>
+      <li><strong>Menú lateral izquierdo:</strong> agrupa la navegación en cuatro secciones: <code>01 · Monitoreo</code> (Dashboard, Eventos de red, Alertas con indicador numérico de alertas nuevas), <code>02 · Gestión</code> (Dispositivos, Respuesta y acciones), <code>03 · Ingesta</code> (Importar EVE JSON, Simulador) y <code>04 · Administración</code> (Configuración, solo Administrador).</li>
+      <li><strong>Barra superior:</strong> muestra el título de la vista, la campana de alertas nuevas con acceso directo al detalle, el usuario activo con su rol y el botón <strong>Salir</strong>.</li>
+      <li><strong>Área de trabajo:</strong> presenta filtros, indicadores, gráficos, tablas y formularios. En pantallas estrechas, el menú lateral se despliega mediante el botón <strong>☰</strong>.</li>
+    </ul>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <h2><span class="sec-num">05</span> Dashboard de Seguridad</h2>
+    <p>Los indicadores y gráficos de <code>/dashboard</code> se actualizan automáticamente cada <strong>15 segundos</strong> sin recargar la página.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador KPI</th>
+          <th>Descripción operativa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Dispositivos</strong></td><td>Total de equipos registrados en el inventario.</td></tr>
+        <tr><td><strong>Activos</strong></td><td>Equipos con monitoreo habilitado (<code>ACTIVE</code>).</td></tr>
+        <tr><td><strong>Eventos recibidos</strong></td><td>Conteo acumulado, separado por fuente <code>SURICATA</code> y <code>SIMULATED</code>.</td></tr>
+        <tr><td><strong>Alertas generadas</strong></td><td>Total de alertas emitidas, junto con el total en estado <em>Resuelta</em>.</td></tr>
+        <tr><td><strong>Alertas críticas</strong></td><td>Cantidad de alertas clasificadas con gravedad <code>Crítica</code>.</td></tr>
+        <tr><td><strong>Alertas pendientes</strong></td><td>Suma de alertas en estado <em>Nueva</em> y <em>En revisión</em>.</td></tr>
+      </tbody>
+    </table>
+    <p>Debajo de los indicadores se muestran cuatro visualizaciones:</p>
+    <ul>
+      <li><strong>Eventos por periodo</strong> y <strong>Evolución de incidentes:</strong> use el selector <code>24 h</code>, <code>7 días</code> o <code>30 días</code> para cambiar la ventana temporal de ambos gráficos.</li>
+      <li><strong>Alertas por gravedad:</strong> distribución entre <span class="pill pill-low">Baja</span> <span class="pill pill-med">Media</span> <span class="pill pill-high">Alta</span> <span class="pill pill-crit">Crítica</span>.</li>
+      <li><strong>Distribución de tipos de eventos:</strong> frecuencia por categoría (<code>flow</code>, <code>alert</code>, <code>dns</code>, <code>http</code>, <code>tls</code>, entre otras).</li>
+    </ul>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <h2><span class="sec-num">06</span> Guía operativa por módulo</h2>
+
+    <div class="module-card">
+      <h3>6.1 Dispositivos <span class="route-pill">/devices</span></h3>
+      <p>Administra el inventario que NETGUARD cruza con la IP de origen y destino de cada evento.</p>
+      <ul>
+        <li><strong>Filtros:</strong> busque por texto libre (Nombre, IP o MAC), <strong>Tipo</strong> (<code>Servidor</code>, <code>Estación de trabajo</code>, <code>Router</code>, <code>Switch</code>, <code>Firewall</code>, <code>Dispositivo IoT</code>, <code>Otro</code>) y <strong>Estado</strong> (<code>Activo</code> / <code>Inactivo</code>).</li>
+        <li><strong>Alta y edición (Solo Administrador):</strong> requiere <strong>Nombre</strong> (máx. 100 caracteres), <strong>Tipo</strong> y una <strong>Dirección IP</strong> IPv4 válida y única. La <strong>Dirección MAC</strong> es opcional y se normaliza al formato <code>AA:BB:CC:DD:EE:FF</code>.</li>
+        <li><strong>Registros iniciales:</strong> los equipos con prefijo <code>[DEMO]</code> usan IPs reservadas para documentación (<code>192.0.2.10</code>, <code>198.51.100.20</code>, <code>203.0.113.1</code> y <code>203.0.113.50</code>). Conviene reemplazarlos o desactivarlos al registrar equipos reales.</li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <h3>6.2 Importar EVE JSON <span class="route-pill">/import</span></h3>
+      <p>Procesa archivos de eventos Suricata en formato <strong>JSON Lines</strong> (un objeto JSON válido por línea).</p>
+      <ul>
+        <li><strong>Límites y validaciones:</strong> extensiones <code>.json</code>, <code>.jsonl</code> o <code>.log</code>; máximo <strong>10 MB</strong> y <strong>50 000 líneas</strong>; rechazo automático de contenido binario.</li>
+        <li><strong>Deduplicación automática:</strong> cada línea genera una huella <code>SHA-256</code>; reimportar el mismo archivo no duplica eventos ni genera alertas repetidas.</li>
+        <li><strong>Contadores del resultado:</strong> <em>Procesados</em>, <em>Importados</em>, <em>Duplicados</em>, <em>Rechazados</em> (líneas mal formadas o sin <code>src_ip</code>/<code>timestamp</code>, como registros <code>stats</code>) y <em>Alertas</em> generadas.</li>
+        <li><strong>Archivos de prueba del entorno:</strong> <code>samples/eve/eve_lab_ejemplo.json</code> (42 líneas válidas de demostración) y <code>samples/eve/eve_lineas_invalidas.json</code> (validación de rechazo controlado).</li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <h3>6.3 Simulador de eventos <span class="route-pill">/simulator</span></h3>
+      <p>Genera entre <strong>1 y 200</strong> eventos etiquetados como <span class="pill pill-neu">Simulado</span> que recorren exactamente el mismo motor de detección que Suricata.</p>
+      <ul>
+        <li><strong>Campos configurables:</strong> IP origen/destino IPv4, puertos (<code>0–65535</code>), protocolo (<code>TCP</code>, <code>UDP</code>, <code>ICMP</code>), tipo (<code>flow</code>, <code>alert</code>, <code>dns</code>, <code>http</code>, <code>tls</code>), firma opcional, gravedad y opción para incrementar el puerto destino por cada evento (barrido secuencial).</li>
+        <li><strong>Plantillas rápidas:</strong> rellenan el formulario con un clic para probar <em>Posible escaneo de puertos</em> (15 eventos), <em>Conexiones repetitivas</em> (25 eventos al puerto 80) o <em>Alerta tipo Suricata</em> (1 evento <code>alert</code> al puerto 445).</li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <h3>6.4 Eventos de red <span class="route-pill">/events</span></h3>
+      <p>Historial paginado de eventos normalizados. Permite combinar búsqueda de texto, <strong>Fuente</strong>, <strong>Tipo</strong>, <strong>Gravedad</strong> e <strong>IP de origen exacta</strong>. Desde cualquier fila, pulse <strong>Ver JSON</strong> para inspeccionar o copiar el registro EVE original.</p>
+    </div>
+
+    <div class="module-card">
+      <h3>6.5 Alertas e investigación <span class="route-pill">/alerts · /alerts/{id}</span></h3>
+      <p>Filtra por texto, estado, gravedad y regla. La escala de severidad Suricata (<code>1–4</code>) se traduce automáticamente a <strong>Crítica</strong> (1), <strong>Alta</strong> (2), <strong>Media</strong> (3 o sin valor) y <strong>Baja</strong> (4 o superior).</p>
+      <p style="margin-bottom: 6px;">Dentro del detalle de una alerta (<code>/alerts/{id}</code>):</p>
+      <ul>
+        <li><strong>Gestión de estado:</strong> transiciones entre <span class="pill pill-crit">Nueva</span> <span class="pill pill-med">En revisión</span> <span class="pill pill-ok">Resuelta</span> <span class="pill pill-neu">Falso positivo</span>. Cada cambio queda auditado.</li>
+        <li><strong>Dispositivos involucrados:</strong> cruza automáticamente <code>src_ip</code> y <code>dest_ip</code> con el inventario. Si hay coincidencia, un Administrador puede solicitar el aislamiento simulado o liberar el equipo directamente desde esa tarjeta.</li>
+        <li><strong>Historial de la alerta:</strong> línea de tiempo cronológica con cambios de estado y acciones de respuesta.</li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <h3>6.6 Respuesta y acciones <span class="route-pill">/actions</span></h3>
+      <p>Concentra la solicitud de aislamiento simulado (motivo obligatorio de hasta 500 caracteres), la liberación de dispositivos actualmente aislados (solo Administrador) y el historial auditable filtrable por <span class="pill pill-crit">Solicitud de aislamiento</span>, <span class="pill pill-ok">Liberación del dispositivo</span> y <span class="pill pill-teal">Cambio de estado de alerta</span>.</p>
+    </div>
+
+    <div class="module-card">
+      <h3>6.7 Configuración de reglas <span class="route-pill">/settings · Solo Admin</span></h3>
+      <p>Permite activar o desactivar reglas, cambiar la gravedad y recalibrar umbrales/ventanas sin reiniciar el sistema:</p>
+      <table style="margin-bottom: 6px;">
+        <thead>
+          <tr><th>Código</th><th>Regla</th><th>Gravedad inicial</th><th>Umbral</th><th>Ventana</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>SURICATA_ALERT</code></td><td>Alerta proveniente de Suricata</td><td><span class="pill pill-med">Media</span></td><td>Por evento</td><td>—</td></tr>
+          <tr><td><code>PORT_SCAN</code></td><td>Posible escaneo de puertos</td><td><span class="pill pill-high">Alta</span></td><td>10 puertos</td><td>60 s</td></tr>
+          <tr><td><code>REPEATED_CONNECTIONS</code></td><td>Conexiones repetitivas</td><td><span class="pill pill-med">Media</span></td><td>20 eventos</td><td>60 s</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin:0; font-size:12px;">Pulse <strong>Guardar</strong> en la fila modificada para aplicar los cambios a eventos posteriores.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <h2><span class="sec-num">07</span> Flujo recomendado para atender un incidente</h2>
+    <div class="flow-box">
+      <svg viewBox="0 0 820 138" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo de atención de incidentes">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#29a3aa"/>
+          </marker>
+        </defs>
+        <!-- Step 1 -->
+        <rect x="8" y="34" width="136" height="68" rx="8" fill="#171b22" stroke="#2f3846"/>
+        <text x="20" y="55" fill="#29a3aa" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">01 · DETECTAR</text>
+        <text x="20" y="74" fill="#f8f6f1" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600">Campana superior</text>
+        <text x="20" y="90" fill="#9da6b5" font-family="DM Sans, sans-serif" font-size="10.5">o KPI pendientes</text>
+        <line x1="144" y1="68" x2="168" y2="68" stroke="#29a3aa" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+        <!-- Step 2 -->
+        <rect x="174" y="34" width="136" height="68" rx="8" fill="#171b22" stroke="#2f3846"/>
+        <text x="186" y="55" fill="#29a3aa" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">02 · PRIORIZAR</text>
+        <text x="186" y="74" fill="#f8f6f1" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600">Filtrar Alertas</text>
+        <text x="186" y="90" fill="#9da6b5" font-family="DM Sans, sans-serif" font-size="10.5">Nueva · Crítica/Alta</text>
+        <line x1="310" y1="68" x2="334" y2="68" stroke="#29a3aa" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+        <!-- Step 3 -->
+        <rect x="340" y="34" width="142" height="68" rx="8" fill="#171b22" stroke="#2f3846"/>
+        <text x="352" y="55" fill="#29a3aa" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">03 · INVESTIGAR</text>
+        <text x="352" y="74" fill="#f8f6f1" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600">Detalle y EVE JSON</text>
+        <text x="352" y="90" fill="#9da6b5" font-family="DM Sans, sans-serif" font-size="10.5">Cruzar IP en inventario</text>
+        <line x1="482" y1="68" x2="506" y2="68" stroke="#29a3aa" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+        <!-- Step 4 -->
+        <rect x="512" y="34" width="136" height="68" rx="8" fill="#171b22" stroke="#29a3aa"/>
+        <text x="524" y="55" fill="#29a3aa" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">04 · CONTENER</text>
+        <text x="524" y="74" fill="#f8f6f1" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600">Pasar a En revisión</text>
+        <text x="524" y="90" fill="#9da6b5" font-family="DM Sans, sans-serif" font-size="10.5">Aislar si es Admin</text>
+        <line x1="648" y1="68" x2="672" y2="68" stroke="#29a3aa" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+        <!-- Step 5 -->
+        <rect x="678" y="16" width="134" height="46" rx="8" fill="#13261d" stroke="#22c55e"/>
+        <text x="690" y="36" fill="#4ade80" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">05A · CONFIRMADA</text>
+        <text x="690" y="52" fill="#f8f6f1" font-family="DM Sans, sans-serif" font-size="11" font-weight="600">Marcar Resuelta</text>
+
+        <rect x="678" y="74" width="134" height="46" rx="8" fill="#1d2026" stroke="#64748b"/>
+        <text x="690" y="94" fill="#cbd5e1" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">05B · BENIGNA</text>
+        <text x="690" y="110" fill="#f8f6f1" font-family="DM Sans, sans-serif" font-size="11" font-weight="600">Falso positivo</text>
+      </svg>
+    </div>
+    <ol>
+      <li><strong>Detectar:</strong> revise la campana superior o el indicador <em>Alertas pendientes</em> del Dashboard.</li>
+      <li><strong>Priorizar:</strong> en <code>/alerts</code> filtre por estado <em>Nueva</em> y gravedad <em>Crítica</em> o <em>Alta</em>.</li>
+      <li><strong>Investigar:</strong> abra el detalle, contraste las IPs con el inventario y revise el JSON original (o busque la IP en <code>/events</code>).</li>
+      <li><strong>Contener y documentar:</strong> actualice a <em>En revisión</em>; si el incidente es real, un Administrador registra la solicitud de aislamiento indicando el motivo.</li>
+      <li><strong>Cerrar:</strong> marque la alerta como <em>Resuelta</em> o <em>Falso positivo</em> según corresponda.</li>
+    </ol>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <h2><span class="sec-num">08</span> Resolución de problemas frecuentes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Síntoma</th>
+          <th>Causa habitual</th>
+          <th>Solución recomendada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>No inicia sesión y vuelve a <code>/login?error</code></td>
+          <td>Credenciales incorrectas o cuenta aún no habilitada por el administrador.</td>
+          <td>Verifique usuario y contraseña sin espacios adicionales o consulte al administrador.</td>
+        </tr>
+        <tr>
+          <td>Aparece <strong>403 · Acceso denegado</strong></td>
+          <td>La sesión tiene rol <code>ANALYST</code> e intentó una operación exclusiva de <code>ADMIN</code>.</td>
+          <td>Solicite la acción (gestión de dispositivos, aislamiento o reglas) a un Administrador.</td>
+        </tr>
+        <tr>
+          <td>Al reimportar un archivo, <em>Importados</em> muestra <code>0</code></td>
+          <td>Las líneas válidas ya existían previamente (deduplicación <code>SHA-256</code>).</td>
+          <td>Revise el contador <em>Duplicados</em>; evita generar eventos o alertas repetidas.</td>
+        </tr>
+        <tr>
+          <td>El archivo EVE es rechazado al subir</td>
+          <td>Extensión no admitida, tamaño &gt; 10 MB, más de 50 000 líneas o contenido binario.</td>
+          <td>Use archivos de texto UTF-8 (<code>.json</code>, <code>.jsonl</code>, <code>.log</code>) y divida lotes grandes.</td>
+        </tr>
+        <tr>
+          <td>Una regla no dispara alertas en pruebas</td>
+          <td>Regla desactivada o cantidad de eventos inferior al umbral configurado.</td>
+          <td>Un Administrador debe revisar estado, umbral y ventana en <code>/settings</code>.</td>
+        </tr>
+        <tr>
+          <td>No aparecen <em>Dispositivos involucrados</em></td>
+          <td>Ningún equipo en <code>/devices</code> coincide exactamente con <code>src_ip</code> o <code>dest_ip</code>.</td>
+          <td>Compruebe la dirección IPv4 registrada en el inventario.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 9 -->
+  <section id="s9">
+    <h2><span class="sec-num">09</span> Referencia rápida de rutas</h2>
+    <table>
+      <thead>
+        <tr><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>/login</code></td><td>Inicio de sesión</td><td>Público</td></tr>
+        <tr><td><code>/dashboard</code></td><td>Panel general, indicadores KPI y gráficos</td><td>Autenticado</td></tr>
+        <tr><td><code>/events</code></td><td>Listado de eventos y visor EVE JSON</td><td>Autenticado</td></tr>
+        <tr><td><code>/alerts</code></td><td>Listado y filtrado de alertas</td><td>Autenticado</td></tr>
+        <tr><td><code>/alerts/{id}</code></td><td>Detalle de alerta, estado, cruce de equipos y auditoría</td><td>Autenticado</td></tr>
+        <tr><td><code>/devices</code></td><td>Inventario de dispositivos</td><td>Autenticado (edición solo Admin)</td></tr>
+        <tr><td><code>/actions</code></td><td>Aislamiento simulado, liberación e historial</td><td>Autenticado (acciones solo Admin)</td></tr>
+        <tr><td><code>/import</code></td><td>Carga y análisis de archivos EVE JSON</td><td>Autenticado</td></tr>
+        <tr><td><code>/simulator</code></td><td>Generador controlado de eventos de prueba</td><td>Autenticado</td></tr>
+        <tr><td><code>/settings</code></td><td>Reglas de detección y parámetros del sistema</td><td>Solo Administrador</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="doc-footer">
+    <span>NETGUARD · Manual de Usuario</span>
+    <span>Versión 0.1.0-CL1</span>
+  </footer>
+</main>
+</body>
+</html>
