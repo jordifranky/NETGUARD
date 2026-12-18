@@ -1,107 +1,274 @@
+/* ==========================================================================
+   NETGUARD · Swiss-Tactical SOC Design System
+   Warm architectural stone/alabaster canvas paired with matte obsidian rail,
+   mineral petrol-teal accents, and crisp editorial severity semantics.
+   ========================================================================== */
+
 :root {
-  --ng-navy-950: #071222;
-  --ng-navy-900: #0b192c;
-  --ng-navy-800: #112540;
-  --ng-navy-700: #1b365d;
-  --ng-electric: #2563eb;
-  --ng-electric-hover: #1d4ed8;
-  --ng-electric-soft: #eff6ff;
-  --ng-bg: #f4f6f9;
-  --ng-surface: #ffffff;
-  --ng-border: #e2e8f0;
-  --ng-text: #0f172a;
-  --ng-muted: #64748b;
+  /* Core Architecture */
+  --ng-obsidian-950: #0c0f14;
+  --ng-obsidian-900: #101318;
+  --ng-obsidian-850: #171b22;
+  --ng-obsidian-800: #1f252e;
+  --ng-obsidian-line: rgba(255, 255, 255, 0.085);
 
-  --ng-critical: #dc2626;
-  --ng-critical-bg: #fee2e2;
-  --ng-critical-text: #991b1b;
-  --ng-high: #ea580c;
-  --ng-high-bg: #ffedd5;
-  --ng-high-text: #9a3412;
-  --ng-medium: #d97706;
-  --ng-medium-bg: #fef3c7;
-  --ng-medium-text: #92400e;
-  --ng-low: #0284c7;
-  --ng-low-bg: #e0f2fe;
-  --ng-low-text: #075985;
-  --ng-resolved: #16a34a;
-  --ng-resolved-bg: #dcfce7;
-  --ng-resolved-text: #166534;
+  /* Ink & Stone Surfaces */
+  --ng-ink-950: #14181f;
+  --ng-ink-850: #232a35;
+  --ng-ink-700: #3d4450;
+  --ng-muted: #6b665d;
+  --ng-subtle: #8b857b;
 
-  --ng-sidebar-w: 256px;
-  --bs-primary: var(--ng-electric);
-  --bs-primary-rgb: 37, 99, 235;
-  --bs-body-font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --ng-bg: #f3f1ec;
+  --ng-surface: #fcfbf9;
+  --ng-surface-recessed: #efece5;
+  --ng-surface-hover: #f7f5f0;
+  --ng-border: #dfdad0;
+  --ng-border-strong: #cfc9bd;
+
+  /* Mineral Petrol Teal Accent */
+  --ng-teal: #0f6b72;
+  --ng-teal-hover: #0b5258;
+  --ng-teal-bright: #29a3aa;
+  --ng-teal-soft: #e5f2f2;
+  --ng-teal-border: #b6d9dc;
+
+  /* Editorial Severity & Status Semantics (WCAG AA) */
+  --ng-critical: #b91c1c;
+  --ng-critical-bg: #fceaea;
+  --ng-critical-border: #f1c1c1;
+  --ng-critical-text: #881313;
+
+  --ng-high: #c2410c;
+  --ng-high-bg: #fdf0e6;
+  --ng-high-border: #f2c9a8;
+  --ng-high-text: #922e09;
+
+  --ng-medium: #a16207;
+  --ng-medium-bg: #fbf4dc;
+  --ng-medium-border: #e8d393;
+  --ng-medium-text: #714205;
+
+  --ng-low: #0369a1;
+  --ng-low-bg: #e6f2f8;
+  --ng-low-border: #b9daec;
+  --ng-low-text: #0c4a6e;
+
+  --ng-resolved: #157347;
+  --ng-resolved-bg: #e6f4ec;
+  --ng-resolved-border: #b4dec6;
+  --ng-resolved-text: #0f5232;
+
+  --ng-neutral-bg: #ece9e2;
+  --ng-neutral-border: #d5d0c5;
+  --ng-neutral-text: #333a45;
+
+  /* Layout & Typography */
+  --ng-sidebar-w: 262px;
+  --ng-radius: 12px;
+  --ng-radius-sm: 8px;
+  --ng-shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.045), 0 4px 12px -4px rgba(20, 24, 31, 0.04);
+  --ng-shadow-md: 0 8px 28px -8px rgba(16, 19, 24, 0.14), 0 1px 3px rgba(16, 19, 24, 0.06);
+  --ng-font-display: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ng-font-sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ng-font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* Bootstrap 5 Overrides */
+  --bs-primary: var(--ng-teal);
+  --bs-primary-rgb: 15, 107, 114;
+  --bs-body-bg: var(--ng-bg);
+  --bs-body-color: var(--ng-ink-950);
+  --bs-border-color: var(--ng-border);
+  --bs-light: var(--ng-surface-recessed);
+  --bs-light-rgb: 239, 236, 229;
+  --bs-link-color: var(--ng-teal);
+  --bs-link-hover-color: var(--ng-teal-hover);
+  --bs-body-font-family: var(--ng-font-sans);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--ng-bg);
-  color: var(--ng-text);
+  background-color: var(--ng-bg);
+  background-image: radial-gradient(rgba(20, 24, 31, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ng-ink-950);
+  font-family: var(--ng-font-sans);
   font-size: 0.92rem;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .ng-display {
+  font-family: var(--ng-font-display);
+  letter-spacing: -0.015em;
 }
 
 a {
-  color: var(--ng-electric);
+  color: var(--ng-teal);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 a:hover {
-  color: var(--ng-electric-hover);
+  color: var(--ng-teal-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ng-teal);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--ng-font-mono);
+  font-size: 0.85em;
+  color: var(--ng-teal-hover);
+  background: var(--ng-surface-recessed);
+  padding: 0.12rem 0.36rem;
+  border-radius: 5px;
+  border: 1px solid var(--ng-border);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  font-family: var(--ng-font-sans);
+  font-weight: 500;
+  border-radius: var(--ng-radius-sm);
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn-primary {
-  --bs-btn-bg: var(--ng-electric);
-  --bs-btn-border-color: var(--ng-electric);
-  --bs-btn-hover-bg: var(--ng-electric-hover);
-  --bs-btn-hover-border-color: var(--ng-electric-hover);
-  --bs-btn-active-bg: var(--ng-electric-hover);
-  --bs-btn-active-border-color: var(--ng-electric-hover);
-  font-weight: 500;
+  --bs-btn-bg: var(--ng-ink-950);
+  --bs-btn-border-color: var(--ng-ink-950);
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-bg: var(--ng-ink-850);
+  --bs-btn-hover-border-color: var(--ng-ink-850);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: var(--ng-obsidian-950);
+  --bs-btn-active-border-color: var(--ng-obsidian-950);
+  box-shadow: 0 1px 2px rgba(16, 19, 24, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .btn-outline-primary {
-  --bs-btn-color: var(--ng-electric);
-  --bs-btn-border-color: var(--ng-electric);
-  --bs-btn-hover-bg: var(--ng-electric);
-  --bs-btn-hover-border-color: var(--ng-electric);
-  --bs-btn-active-bg: var(--ng-electric-hover);
-  --bs-btn-active-border-color: var(--ng-electric-hover);
+  --bs-btn-color: var(--ng-teal);
+  --bs-btn-border-color: var(--ng-teal-border);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: var(--ng-teal);
+  --bs-btn-hover-border-color: var(--ng-teal);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: var(--ng-teal-hover);
+  --bs-btn-active-border-color: var(--ng-teal-hover);
+  --bs-btn-active-color: #ffffff;
 }
 
+.btn-outline-secondary {
+  --bs-btn-color: var(--ng-ink-700);
+  --bs-btn-border-color: var(--ng-border-strong);
+  --bs-btn-hover-bg: var(--ng-surface-recessed);
+  --bs-btn-hover-border-color: #b7b0a2;
+  --bs-btn-hover-color: var(--ng-ink-950);
+  --bs-btn-active-bg: var(--ng-border);
+  --bs-btn-active-color: var(--ng-ink-950);
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--ng-critical);
+  --bs-btn-border-color: var(--ng-critical);
+  --bs-btn-hover-bg: #991b1b;
+  --bs-btn-hover-border-color: #991b1b;
+}
+
+.btn-success {
+  --bs-btn-bg: var(--ng-resolved);
+  --bs-btn-border-color: var(--ng-resolved);
+  --bs-btn-hover-bg: #0f5232;
+  --bs-btn-hover-border-color: #0f5232;
+}
+
+.btn-group-sm .btn-outline-primary.active {
+  background-color: var(--ng-ink-950);
+  border-color: var(--ng-ink-950);
+  color: #ffffff;
+}
+
+/* ── Forms & Controls ────────────────────────────────────────────────────── */
 .form-control,
 .form-select {
-  border-color: #cbd5e1;
-  font-size: 0.9rem;
+  background-color: #ffffff;
+  border-color: var(--ng-border-strong);
+  border-radius: var(--ng-radius-sm);
+  color: var(--ng-ink-950);
+  font-size: 0.89rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control::placeholder {
+  color: var(--ng-subtle);
 }
 
 .form-control:focus,
 .form-select:focus {
-  border-color: var(--ng-electric);
-  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.16);
+  border-color: var(--ng-teal);
+  box-shadow: 0 0 0 3px rgba(15, 107, 114, 0.15);
 }
 
-/* Sidebar */
+.form-check-input:checked {
+  background-color: var(--ng-teal);
+  border-color: var(--ng-teal);
+}
+
+.form-check-input:focus {
+  border-color: var(--ng-teal);
+  box-shadow: 0 0 0 3px rgba(15, 107, 114, 0.15);
+}
+
+.form-label {
+  font-family: var(--ng-font-mono);
+  font-weight: 500;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ng-ink-700);
+  margin-bottom: 0.35rem;
+}
+
+.form-hint {
+  font-size: 0.78rem;
+  color: var(--ng-muted);
+}
+
+/* ── Sidebar Navigation Rail (Matte Obsidian) ────────────────────────────── */
 .ng-sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--ng-sidebar-w);
-  background: linear-gradient(180deg, var(--ng-navy-900) 0%, var(--ng-navy-950) 100%);
-  color: #cbd5e1;
+  background:
+    radial-gradient(240px 180px at 0% 0%, rgba(15, 107, 114, 0.18), transparent 70%),
+    linear-gradient(180deg, var(--ng-obsidian-900) 0%, var(--ng-obsidian-950) 100%);
+  color: #b7bec9;
   display: flex;
   flex-direction: column;
   z-index: 1045;
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
-  transition: transform 0.22s ease;
+  border-right: 1px solid var(--ng-obsidian-line);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ng-brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1.25rem 1.25rem 1.05rem;
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  gap: 0.78rem;
+  padding: 1.2rem 1.2rem 1.05rem;
+  color: #f8f6f1;
+  border-bottom: 1px solid var(--ng-obsidian-line);
 }
 
 .ng-brand:hover {
@@ -115,6 +282,7 @@ a:hover {
 }
 
 .ng-brand .name {
+  font-family: var(--ng-font-display);
   font-weight: 700;
   letter-spacing: 0.14em;
   font-size: 1.05rem;
@@ -123,63 +291,70 @@ a:hover {
 
 .ng-brand .tag {
   display: block;
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  color: #60a5fa;
-  font-weight: 600;
-  margin-top: 0.2rem;
+  font-family: var(--ng-font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.11em;
+  color: var(--ng-teal-bright);
+  font-weight: 500;
+  margin-top: 0.24rem;
 }
 
 .ng-nav {
-  padding: 0.65rem 0.75rem;
+  padding: 0.6rem 0.75rem 1rem;
   flex: 1;
   overflow-y: auto;
 }
 
 .ng-nav .section {
-  font-size: 0.67rem;
+  font-family: var(--ng-font-mono);
+  font-size: 0.65rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: #64748b;
-  font-weight: 700;
-  padding: 0.9rem 0.65rem 0.35rem;
+  color: #6b7485;
+  font-weight: 500;
+  padding: 1rem 0.65rem 0.4rem;
 }
 
 .ng-nav a {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.58rem 0.75rem;
-  margin-bottom: 3px;
-  border-radius: 0.55rem;
-  color: #cbd5e1;
+  gap: 0.72rem;
+  padding: 0.56rem 0.75rem;
+  margin-bottom: 2px;
+  border-radius: var(--ng-radius-sm);
+  color: #b7bec9;
   font-weight: 500;
-  font-size: 0.89rem;
-  border-left: 3px solid transparent;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  font-size: 0.875rem;
+  border-left: 2.5px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .ng-nav a svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   flex: none;
-  opacity: 0.82;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, color 0.15s ease;
 }
 
 .ng-nav a:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f8f6f1;
+}
+
+.ng-nav a:hover svg {
+  opacity: 1;
 }
 
 .ng-nav a.active {
-  background: rgba(37, 99, 235, 0.2);
+  background: rgba(41, 163, 170, 0.14);
   color: #ffffff;
-  border-left-color: var(--ng-electric);
+  border-left-color: var(--ng-teal-bright);
   font-weight: 600;
 }
 
 .ng-nav a.active svg {
-  color: #60a5fa;
+  color: var(--ng-teal-bright);
   opacity: 1;
 }
 
@@ -187,25 +362,51 @@ a:hover {
   margin-left: auto;
   background: var(--ng-critical);
   color: #ffffff;
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 0.15rem 0.45rem;
+  font-family: var(--ng-font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 0.14rem 0.48rem;
   border-radius: 999px;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .ng-sidebar-foot {
-  padding: 0.9rem 1.25rem;
+  padding: 0.9rem 1.2rem;
   font-size: 0.73rem;
-  color: #64748b;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: #8a93a2;
+  border-top: 1px solid var(--ng-obsidian-line);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.ng-sidebar-foot strong {
+  color: #e2dfd7;
+  font-weight: 600;
+}
+
+.ng-status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.2rem;
+  font-family: var(--ng-font-mono);
+  font-size: 0.68rem;
+  color: #8a93a2;
+}
+
+.ng-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
 }
 
 .ng-sidebar-backdrop {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(7, 18, 34, 0.55);
+  background: rgba(12, 15, 20, 0.56);
+  backdrop-filter: blur(2px);
   z-index: 1040;
 }
 
@@ -213,7 +414,7 @@ a:hover {
   display: block;
 }
 
-/* Topbar y contenido */
+/* ── Main Shell & Sticky Topbar ──────────────────────────────────────────── */
 .ng-main {
   margin-left: var(--ng-sidebar-w);
   min-height: 100vh;
@@ -225,13 +426,14 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 1030;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  background: rgba(252, 251, 249, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--ng-border);
-  padding: 0.72rem 1.6rem;
+  padding: 0.72rem 1.75rem;
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
 .ng-topbar-title {
@@ -239,39 +441,48 @@ a:hover {
   min-width: 0;
 }
 
+.ng-topbar-eyebrow {
+  display: block;
+  font-family: var(--ng-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ng-teal);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 0.15rem;
+}
+
 .ng-topbar h1 {
-  font-size: 1.15rem;
+  font-family: var(--ng-font-display);
+  font-size: 1.2rem;
   font-weight: 700;
-  color: var(--ng-navy-900);
+  color: var(--ng-ink-950);
   margin: 0;
+  line-height: 1.18;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.ng-topbar-sub {
-  font-size: 0.74rem;
-  color: var(--ng-muted);
 }
 
 .ng-notif-btn {
   position: relative;
   width: 38px;
   height: 38px;
-  border-radius: 0.55rem;
+  border-radius: var(--ng-radius-sm);
   border: 1px solid var(--ng-border);
-  background: #ffffff;
-  color: var(--ng-navy-800);
+  background: var(--ng-surface);
+  color: var(--ng-ink-850);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .ng-notif-btn:hover {
-  border-color: var(--ng-electric);
-  color: var(--ng-electric);
-  background: var(--ng-electric-soft);
+  border-color: var(--ng-teal);
+  color: var(--ng-teal);
+  background: var(--ng-teal-soft);
 }
 
 .ng-notif-count {
@@ -284,28 +495,30 @@ a:hover {
   border-radius: 999px;
   background: var(--ng-critical);
   color: #ffffff;
-  font-size: 0.66rem;
-  font-weight: 700;
+  font-family: var(--ng-font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--ng-surface);
 }
 
 .ng-notif-menu {
-  width: 330px;
+  width: 344px;
   padding: 0;
+  background: var(--ng-surface);
   border: 1px solid var(--ng-border);
-  border-radius: 0.75rem;
-  box-shadow: 0 12px 32px rgba(11, 25, 44, 0.14);
+  border-radius: var(--ng-radius);
+  box-shadow: var(--ng-shadow-md);
   overflow: hidden;
 }
 
 .ng-notif-head {
-  padding: 0.7rem 0.95rem;
-  background: var(--ng-navy-900);
-  color: #ffffff;
-  font-size: 0.82rem;
+  padding: 0.72rem 0.95rem;
+  background: var(--ng-obsidian-900);
+  color: #f8f6f1;
+  font-size: 0.81rem;
   font-weight: 600;
   display: flex;
   justify-content: space-between;
@@ -314,50 +527,61 @@ a:hover {
 
 .ng-notif-item {
   display: block;
-  padding: 0.65rem 0.95rem;
-  border-bottom: 1px solid #f1f5f9;
-  color: var(--ng-text);
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1px solid var(--ng-border);
+  color: var(--ng-ink-950);
   font-size: 0.82rem;
 }
 
 .ng-notif-item:hover {
-  background: #f8fafc;
-  color: var(--ng-text);
+  background: var(--ng-surface-hover);
+  color: var(--ng-ink-950);
+}
+
+.ng-notif-foot {
+  padding: 0.55rem 0.95rem;
+  background: var(--ng-surface-recessed);
+  border-top: 1px solid var(--ng-border);
+  text-align: center;
 }
 
 .ng-user {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding-left: 0.65rem;
+  gap: 0.65rem;
+  padding-left: 0.85rem;
   border-left: 1px solid var(--ng-border);
 }
 
 .ng-avatar {
   width: 34px;
   height: 34px;
-  border-radius: 0.55rem;
-  background: var(--ng-navy-900);
-  color: #ffffff;
+  border-radius: var(--ng-radius-sm);
+  background: var(--ng-obsidian-900);
+  color: var(--ng-teal-bright);
+  border: 1px solid rgba(41, 163, 170, 0.35);
   display: grid;
   place-items: center;
+  font-family: var(--ng-font-display);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   text-transform: uppercase;
 }
 
 .ng-user .who {
   line-height: 1.15;
   font-size: 0.84rem;
+  color: var(--ng-ink-950);
 }
 
 .ng-user .who small {
+  font-family: var(--ng-font-mono);
   color: var(--ng-muted);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
 }
 
 .ng-content {
-  padding: 1.5rem 1.6rem 3rem;
+  padding: 1.65rem 1.75rem 3.25rem;
   max-width: 1560px;
   width: 100%;
   margin: 0 auto;
@@ -373,7 +597,7 @@ a:hover {
   }
   .ng-sidebar.open {
     transform: none;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.5);
   }
   .ng-main {
     margin-left: 0;
@@ -382,24 +606,51 @@ a:hover {
     display: inline-flex;
   }
   .ng-content {
-    padding: 1.1rem 1rem 2.5rem;
+    padding: 1.15rem 1rem 2.5rem;
   }
   .ng-topbar {
     padding: 0.65rem 1rem;
   }
 }
 
-/* Tarjetas y KPIs */
+/* ── Flash Alerts ────────────────────────────────────────────────────────── */
+.ng-content > .alert {
+  border-radius: var(--ng-radius-sm);
+  border-width: 1px;
+  font-size: 0.88rem;
+}
+
+.alert-success {
+  background-color: var(--ng-resolved-bg);
+  border-color: var(--ng-resolved-border);
+  color: var(--ng-resolved-text);
+}
+
+.alert-danger {
+  background-color: var(--ng-critical-bg);
+  border-color: var(--ng-critical-border);
+  color: var(--ng-critical-text);
+}
+
+.alert-warning {
+  background-color: var(--ng-medium-bg);
+  border-color: var(--ng-medium-border);
+  color: var(--ng-medium-text);
+}
+
+/* ── Architectural Cards & KPIs ──────────────────────────────────────────── */
 .ng-card {
   background: var(--ng-surface);
   border: 1px solid var(--ng-border);
-  border-radius: 0.8rem;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  border-radius: var(--ng-radius);
+  box-shadow: var(--ng-shadow-sm);
+  overflow: hidden;
 }
 
 .ng-card > .head {
-  padding: 0.88rem 1.2rem;
+  padding: 0.9rem 1.25rem;
   border-bottom: 1px solid var(--ng-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(239, 236, 229, 0.35) 100%);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -407,25 +658,47 @@ a:hover {
 }
 
 .ng-card > .head h2 {
-  font-size: 0.96rem;
-  font-weight: 650;
-  color: var(--ng-navy-900);
+  font-family: var(--ng-font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ng-ink-950);
   margin: 0;
   flex: 1;
 }
 
-.ng-card > .body {
-  padding: 1.2rem;
+.ng-card-sub {
+  font-family: var(--ng-font-mono);
+  font-size: 0.69rem;
+  color: var(--ng-muted);
+  letter-spacing: 0.03em;
 }
 
+.ng-card > .body {
+  padding: 1.25rem;
+}
+
+.ng-subcard {
+  background: var(--ng-surface-recessed);
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+/* Precision KPI Cards */
 .kpi {
-  padding: 1rem 1.15rem;
+  padding: 1.05rem 1.15rem;
   position: relative;
-  overflow: hidden;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.kpi:hover {
+  transform: translateY(-2px);
+  border-color: var(--ng-border-strong);
+  box-shadow: 0 10px 24px -10px rgba(20, 24, 31, 0.12);
 }
 
 .kpi::before {
@@ -433,12 +706,12 @@ a:hover {
   position: absolute;
   left: 0;
   top: 0;
-  right: 0;
-  height: 3px;
-  background: var(--ng-electric);
+  bottom: 0;
+  width: 3.5px;
+  background: var(--ng-teal);
 }
 
-.kpi.kpi-navy::before { background: var(--ng-navy-800); }
+.kpi.kpi-navy::before { background: var(--ng-ink-950); }
 .kpi.kpi-ok::before { background: var(--ng-resolved); }
 .kpi.kpi-warn::before { background: var(--ng-medium); }
 .kpi.kpi-high::before { background: var(--ng-high); }
@@ -452,102 +725,174 @@ a:hover {
 }
 
 .kpi .label {
-  font-size: 0.72rem;
+  font-family: var(--ng-font-mono);
+  font-size: 0.67rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--ng-muted);
-  font-weight: 700;
+  font-weight: 600;
+}
+
+.kpi-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--ng-surface-recessed);
+  border: 1px solid var(--ng-border);
+  color: var(--ng-ink-700);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.kpi-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.kpi.kpi-ok .kpi-icon {
+  background: var(--ng-resolved-bg);
+  border-color: var(--ng-resolved-border);
+  color: var(--ng-resolved);
+}
+
+.kpi.kpi-danger .kpi-icon {
+  background: var(--ng-critical-bg);
+  border-color: var(--ng-critical-border);
+  color: var(--ng-critical);
+}
+
+.kpi.kpi-warn .kpi-icon {
+  background: var(--ng-medium-bg);
+  border-color: var(--ng-medium-border);
+  color: var(--ng-medium);
 }
 
 .kpi .value {
-  font-size: 1.85rem;
-  font-weight: 750;
-  line-height: 1.15;
-  margin-top: 0.35rem;
-  color: var(--ng-navy-900);
+  font-family: var(--ng-font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.08;
+  margin-top: 0.45rem;
+  color: var(--ng-ink-950);
   font-variant-numeric: tabular-nums;
 }
 
-.kpi .hint {
-  font-size: 0.75rem;
-  color: var(--ng-muted);
-  margin-top: 0.35rem;
+.kpi.kpi-danger .value {
+  color: var(--ng-critical) !important;
 }
 
-/* Tablas */
+.kpi .hint {
+  font-size: 0.76rem;
+  color: var(--ng-muted);
+  margin-top: 0.42rem;
+}
+
+/* ── Tables & Telemetry Typography ───────────────────────────────────────── */
 .ng-table {
   margin: 0;
   font-size: 0.87rem;
+  --bs-table-bg: transparent;
 }
 
 .ng-table thead th {
-  font-size: 0.71rem;
+  font-family: var(--ng-font-mono);
+  font-size: 0.67rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #475569;
-  background: #f8fafc;
+  letter-spacing: 0.08em;
+  color: var(--ng-muted);
+  background: var(--ng-surface-recessed);
   border-bottom: 1px solid var(--ng-border);
-  font-weight: 700;
-  padding: 0.7rem 0.9rem;
+  font-weight: 600;
+  padding: 0.72rem 0.95rem;
   white-space: nowrap;
 }
 
 .ng-table td {
   vertical-align: middle;
-  border-color: #f1f5f9;
-  padding: 0.68rem 0.9rem;
+  border-color: var(--ng-border);
+  padding: 0.72rem 0.95rem;
+  color: var(--ng-ink-950);
+}
+
+.ng-table tbody tr {
+  transition: background-color 0.12s ease;
 }
 
 .ng-table tbody tr:hover {
-  background: #f8fafc;
+  background: var(--ng-surface-hover);
 }
 
 .mono {
-  font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
-  font-size: 0.84rem;
+  font-family: var(--ng-font-mono);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Estados vacios */
+/* Structured Definition Lists */
+.ng-dl dt {
+  font-family: var(--ng-font-mono);
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ng-muted);
+  font-weight: 500;
+  padding-top: 0.2rem;
+  padding-bottom: 0.25rem;
+}
+
+.ng-dl dd {
+  color: var(--ng-ink-950);
+  padding-bottom: 0.25rem;
+}
+
+/* ── Empty States ────────────────────────────────────────────────────────── */
 .empty {
   padding: 2.2rem 1rem;
   text-align: center;
   color: var(--ng-muted);
+  font-size: 0.85rem;
 }
 
 .empty-state {
-  padding: 2.5rem 1.25rem;
+  padding: 2.6rem 1.25rem;
   text-align: center;
   color: var(--ng-muted);
 }
 
 .empty-state svg {
-  width: 40px;
-  height: 40px;
-  color: #94a3b8;
+  width: 38px;
+  height: 38px;
+  color: var(--ng-subtle);
   margin-bottom: 0.65rem;
 }
 
 .empty-state .title {
-  font-weight: 600;
-  color: var(--ng-navy-900);
-  margin-bottom: 0.25rem;
+  font-family: var(--ng-font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ng-ink-950);
+  margin-bottom: 0.3rem;
 }
 
 .empty-state p {
   font-size: 0.84rem;
-  margin-bottom: 0.9rem;
+  max-width: 420px;
+  margin: 0 auto 0.95rem;
 }
 
-/* Badges y estados */
+/* ── Editorial Badges & Status Pills ─────────────────────────────────────── */
 .badge-ng {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.28em 0.68em;
+  gap: 0.38rem;
+  padding: 0.24em 0.7em;
   border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  font-family: var(--ng-font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -557,127 +902,273 @@ a:hover {
   height: 6px;
   border-radius: 50%;
   background: currentColor;
+  flex: none;
 }
 
-.sev-low { background: var(--ng-low-bg); color: var(--ng-low-text); }
-.sev-medium { background: var(--ng-medium-bg); color: var(--ng-medium-text); }
-.sev-high { background: var(--ng-high-bg); color: var(--ng-high-text); }
-.sev-critical { background: var(--ng-critical-bg); color: var(--ng-critical-text); }
+.sev-low { background: var(--ng-low-bg); color: var(--ng-low-text); border-color: var(--ng-low-border); }
+.sev-medium { background: var(--ng-medium-bg); color: var(--ng-medium-text); border-color: var(--ng-medium-border); }
+.sev-high { background: var(--ng-high-bg); color: var(--ng-high-text); border-color: var(--ng-high-border); }
+.sev-critical { background: var(--ng-critical-bg); color: var(--ng-critical-text); border-color: var(--ng-critical-border); }
 
-.st-new { background: var(--ng-critical-bg); color: var(--ng-critical-text); }
-.st-in_review { background: var(--ng-medium-bg); color: var(--ng-medium-text); }
-.st-resolved { background: var(--ng-resolved-bg); color: var(--ng-resolved-text); }
-.st-false_positive { background: #e2e8f0; color: #475569; }
+.st-new { background: var(--ng-critical-bg); color: var(--ng-critical-text); border-color: var(--ng-critical-border); }
+.st-in_review { background: var(--ng-medium-bg); color: var(--ng-medium-text); border-color: var(--ng-medium-border); }
+.st-resolved { background: var(--ng-resolved-bg); color: var(--ng-resolved-text); border-color: var(--ng-resolved-border); }
+.st-false_positive { background: var(--ng-neutral-bg); color: var(--ng-neutral-text); border-color: var(--ng-neutral-border); }
 
-.src-suricata { background: var(--ng-electric-soft); color: #1e40af; }
-.src-simulated { background: #f1f5f9; color: #334155; }
+.src-suricata { background: var(--ng-teal-soft); color: var(--ng-teal-hover); border-color: var(--ng-teal-border); }
+.src-simulated { background: var(--ng-neutral-bg); color: var(--ng-neutral-text); border-color: var(--ng-neutral-border); }
 
-.st-active { background: var(--ng-resolved-bg); color: var(--ng-resolved-text); }
-.st-inactive { background: #e2e8f0; color: #475569; }
-.st-isolated { background: var(--ng-critical-bg); color: var(--ng-critical-text); }
+.st-active { background: var(--ng-resolved-bg); color: var(--ng-resolved-text); border-color: var(--ng-resolved-border); }
+.st-inactive { background: var(--ng-neutral-bg); color: var(--ng-neutral-text); border-color: var(--ng-neutral-border); }
+.st-isolated { background: var(--ng-critical-bg); color: var(--ng-critical-text); border-color: var(--ng-critical-border); }
 
-.act-isolation_request { background: var(--ng-critical-bg); color: var(--ng-critical-text); }
-.act-release { background: var(--ng-resolved-bg); color: var(--ng-resolved-text); }
-.act-alert_status_change { background: var(--ng-electric-soft); color: #1e40af; }
+.act-isolation_request { background: var(--ng-critical-bg); color: var(--ng-critical-text); border-color: var(--ng-critical-border); }
+.act-release { background: var(--ng-resolved-bg); color: var(--ng-resolved-text); border-color: var(--ng-resolved-border); }
+.act-alert_status_change { background: var(--ng-teal-soft); color: var(--ng-teal-hover); border-color: var(--ng-teal-border); }
 
-tr.alert-row-critical { border-left: 3px solid var(--ng-critical); }
-tr.alert-row-high { border-left: 3px solid var(--ng-high); }
+tr.alert-row-critical { border-left: 3.5px solid var(--ng-critical); }
+tr.alert-row-high { border-left: 3.5px solid var(--ng-high); }
 
-/* Formularios */
-.form-label {
-  font-weight: 600;
-  font-size: 0.83rem;
-  color: var(--ng-navy-900);
-}
-
-.form-hint {
-  font-size: 0.78rem;
-  color: var(--ng-muted);
-}
-
+/* ── Obsidian JSON Code Viewer ───────────────────────────────────────────── */
 .json-box {
-  background: var(--ng-navy-950);
-  color: #e2e8f0;
-  border: 1px solid #1e293b;
-  border-radius: 0.6rem;
-  padding: 1rem;
-  font-size: 0.8rem;
+  font-family: var(--ng-font-mono);
+  background: var(--ng-obsidian-900);
+  color: #e6e3dc;
+  border: 1px solid #232a35;
+  border-radius: var(--ng-radius-sm);
+  padding: 1rem 1.1rem;
+  font-size: 0.79rem;
+  line-height: 1.55;
   max-height: 360px;
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-all;
 }
 
+/* ── Import Dropzone & Stat Tiles ────────────────────────────────────────── */
 .dropzone {
-  border: 2px dashed #cbd5e1;
-  border-radius: 0.8rem;
-  padding: 1.85rem 1.2rem;
+  border: 1.5px dashed var(--ng-border-strong);
+  border-radius: var(--ng-radius);
+  padding: 2rem 1.25rem;
   text-align: center;
-  background: #f8fafc;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  background: var(--ng-surface-recessed);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.dropzone svg {
+  color: var(--ng-teal);
 }
 
 .dropzone.dragover {
-  border-color: var(--ng-electric);
-  background: var(--ng-electric-soft);
+  border-color: var(--ng-teal);
+  background: var(--ng-teal-soft);
 }
 
-/* Login */
+.ng-stat-tile {
+  border-radius: var(--ng-radius-sm);
+  padding: 0.75rem 0.55rem;
+  border: 1px solid var(--ng-border);
+  background: var(--ng-surface-recessed);
+}
+
+.ng-stat-tile .ng-stat-label {
+  font-family: var(--ng-font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ng-muted);
+  font-weight: 600;
+}
+
+.ng-stat-tile .ng-stat-val {
+  font-family: var(--ng-font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ng-ink-950);
+  line-height: 1.15;
+  margin-top: 0.2rem;
+}
+
+.ng-stat-tile.ng-stat-ok {
+  background: var(--ng-resolved-bg);
+  border-color: var(--ng-resolved-border);
+}
+.ng-stat-tile.ng-stat-ok .ng-stat-label,
+.ng-stat-tile.ng-stat-ok .ng-stat-val {
+  color: var(--ng-resolved-text);
+}
+
+.ng-stat-tile.ng-stat-danger {
+  background: var(--ng-critical-bg);
+  border-color: var(--ng-critical-border);
+}
+.ng-stat-tile.ng-stat-danger .ng-stat-label,
+.ng-stat-tile.ng-stat-danger .ng-stat-val {
+  color: var(--ng-critical-text);
+}
+
+.ng-stat-tile.ng-stat-accent {
+  background: var(--ng-teal-soft);
+  border-color: var(--ng-teal-border);
+}
+.ng-stat-tile.ng-stat-accent .ng-stat-label,
+.ng-stat-tile.ng-stat-accent .ng-stat-val {
+  color: var(--ng-teal-hover);
+}
+
+.ng-code-note {
+  padding: 0.9rem 1rem;
+  border-radius: var(--ng-radius-sm);
+  background: var(--ng-surface-recessed);
+  border: 1px solid var(--ng-border);
+  border-left: 3px solid var(--ng-teal);
+}
+
+/* ── Simulator Scenario Presets ──────────────────────────────────────────── */
+.ng-preset-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--ng-radius-sm);
+  background: var(--ng-surface);
+  border: 1px solid var(--ng-border);
+  color: var(--ng-ink-950);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.ng-preset-btn:hover {
+  border-color: var(--ng-teal);
+  background: var(--ng-teal-soft);
+  transform: translateY(-1px);
+}
+
+.ng-preset-btn strong {
+  font-family: var(--ng-font-display);
+  font-size: 0.92rem;
+  color: var(--ng-ink-950);
+}
+
+.ng-preset-btn small {
+  font-family: var(--ng-font-mono);
+  font-size: 0.72rem;
+  color: var(--ng-muted);
+}
+
+/* ── Minimalist Enterprise Login ─────────────────────────────────────────── */
 .login-wrap {
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background:
-    radial-gradient(900px 500px at 12% -8%, rgba(37, 99, 235, 0.25) 0, transparent 60%),
-    radial-gradient(700px 450px at 95% 105%, rgba(29, 78, 216, 0.2) 0, transparent 55%),
-    var(--ng-navy-950);
+  background-color: var(--ng-obsidian-950);
+  background-image:
+    radial-gradient(820px 460px at 14% -4%, rgba(15, 107, 114, 0.24) 0, transparent 60%),
+    radial-gradient(640px 420px at 88% 106%, rgba(41, 163, 170, 0.1) 0, transparent 58%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
+}
+
+.login-stage {
+  width: 100%;
+  max-width: 410px;
 }
 
 .login-card {
   width: 100%;
-  max-width: 420px;
-  background: #ffffff;
-  border-radius: 1rem;
-  padding: 2.15rem;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  background: var(--ng-surface);
+  border: 1px solid var(--ng-border);
+  border-radius: 14px;
+  padding: 2.25rem 2.15rem;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.5);
 }
 
 .login-card .brand {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin-bottom: 1.5rem;
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid var(--ng-border);
 }
 
 .login-card .brand svg {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
+  flex: none;
 }
 
 .login-card .brand .name {
+  font-family: var(--ng-font-display);
   font-weight: 800;
-  letter-spacing: 0.16em;
-  font-size: 1.32rem;
-  color: var(--ng-navy-900);
+  letter-spacing: 0.15em;
+  font-size: 1.28rem;
+  color: var(--ng-ink-950);
   line-height: 1.05;
 }
 
 .login-card .brand small {
-  color: var(--ng-electric);
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  font-size: 0.69rem;
+  font-family: var(--ng-font-mono);
+  color: var(--ng-teal);
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  font-size: 0.66rem;
 }
 
+.login-title {
+  font-family: var(--ng-font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ng-ink-950);
+  margin: 0 0 1.15rem;
+}
+
+.login-foot {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-family: var(--ng-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: #7d8696;
+}
+
+/* ── Pagination, Modals, Charts & Timeline ───────────────────────────────── */
 .pagination .page-link {
-  color: var(--ng-navy-800);
+  color: var(--ng-ink-850);
+  border-color: var(--ng-border);
+  background: var(--ng-surface);
+  font-family: var(--ng-font-mono);
+  font-size: 0.78rem;
+}
+
+.pagination .page-link:hover {
+  background: var(--ng-surface-recessed);
+  color: var(--ng-ink-950);
 }
 
 .pagination .active .page-link {
-  background: var(--ng-electric);
-  border-color: var(--ng-electric);
+  background: var(--ng-ink-950);
+  border-color: var(--ng-ink-950);
   color: #ffffff;
+}
+
+.modal-content {
+  background: var(--ng-surface);
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius);
+  box-shadow: var(--ng-shadow-md);
+}
+
+.modal-header {
+  background: var(--ng-surface-recessed);
+  border-bottom: 1px solid var(--ng-border);
+}
+
+.modal-title {
+  font-family: var(--ng-font-display);
+  color: var(--ng-ink-950);
 }
 
 .chart-box {
@@ -686,8 +1177,8 @@ tr.alert-row-high { border-left: 3px solid var(--ng-high); }
 }
 
 .timeline-item {
-  border-left: 2px solid var(--ng-border);
-  padding: 0 0 0.85rem 0.9rem;
+  border-left: 2px solid var(--ng-border-strong);
+  padding: 0 0 0.95rem 0.95rem;
   margin-left: 0.35rem;
   position: relative;
 }
@@ -697,12 +1188,133 @@ tr.alert-row-high { border-left: 3px solid var(--ng-high); }
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--ng-electric);
+  background: var(--ng-teal);
+  border: 2px solid var(--ng-surface);
+  box-shadow: 0 0 0 1px var(--ng-teal);
   position: absolute;
-  left: -5px;
+  left: -5.5px;
   top: 4px;
 }
 
 .timeline-item:last-child {
   padding-bottom: 0;
+}
+
+/* ── Subtle Entrance Motion ──────────────────────────────────────────────── */
+@keyframes ngFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ng-reveal {
+  animation: ngFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ng-delay-1 { animation-delay: 40ms; }
+.ng-delay-2 { animation-delay: 80ms; }
+.ng-delay-3 { animation-delay: 120ms; }
+.ng-delay-4 { animation-delay: 160ms; }
+.ng-delay-5 { animation-delay: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-reveal {
+    animation: none;
+  }
+  .kpi,
+  .btn,
+  .ng-preset-btn {
+    transition: none;
+  }
+}
+
+/* ── Non-blocking Welcome Toast ──────────────────────────────────────────── */
+.ng-toast {
+  position: fixed;
+  top: 4.75rem;
+  right: 1.5rem;
+  z-index: 1060;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 268px;
+  max-width: 360px;
+  padding: 0.8rem 0.95rem;
+  background: var(--ng-obsidian-900);
+  color: #f8f6f1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3.5px solid var(--ng-teal-bright);
+  border-radius: var(--ng-radius-sm);
+  box-shadow: var(--ng-shadow-md);
+  animation: ngFadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.ng-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.ng-toast-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(41, 163, 170, 0.16);
+  color: var(--ng-teal-bright);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.ng-toast-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ng-toast-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.ng-toast-copy strong {
+  font-family: var(--ng-font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ng-toast-copy span {
+  font-family: var(--ng-font-mono);
+  font-size: 0.7rem;
+  color: #9da6b5;
+  margin-top: 0.12rem;
+}
+
+.ng-toast-close {
+  background: transparent;
+  border: 0;
+  color: #8a93a2;
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 0.15rem 0.3rem;
+  cursor: pointer;
+}
+
+.ng-toast-close:hover {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-toast {
+    animation: none;
+    transition: none;
+  }
 }

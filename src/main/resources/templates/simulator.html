@@ -90,17 +90,17 @@
                 <div class="head"><h2>Plantillas rápidas</h2></div>
                 <div class="body d-grid gap-2">
                     <p class="form-hint mb-1">Rellenan el formulario para probar cada regla. Luego pulse «Generar y evaluar reglas».</p>
-                    <button type="button" class="btn btn-outline-primary text-start"
+                    <button type="button" class="ng-preset-btn"
                             data-preset='{"srcIp":"203.0.113.50","destIp":"192.0.2.10","srcPort":"44321","destPort":"1","protocol":"TCP","eventType":"flow","signature":"","severity":"LOW","count":"15","incrementDestPort":true}'>
-                        <strong>Posible escaneo de puertos</strong><br><small>15 eventos a puertos 1–15</small>
+                        <strong>Posible escaneo de puertos</strong><small>15 eventos a puertos 1–15</small>
                     </button>
-                    <button type="button" class="btn btn-outline-primary text-start"
+                    <button type="button" class="ng-preset-btn"
                             data-preset='{"srcIp":"203.0.113.50","destIp":"192.0.2.10","srcPort":"44321","destPort":"80","protocol":"TCP","eventType":"flow","signature":"","severity":"LOW","count":"25","incrementDestPort":false}'>
-                        <strong>Conexiones repetitivas</strong><br><small>25 eventos al mismo puerto</small>
+                        <strong>Conexiones repetitivas</strong><small>25 eventos al mismo puerto</small>
                     </button>
-                    <button type="button" class="btn btn-outline-primary text-start"
+                    <button type="button" class="ng-preset-btn"
                             data-preset='{"srcIp":"203.0.113.50","destIp":"198.51.100.20","srcPort":"51000","destPort":"445","protocol":"TCP","eventType":"alert","signature":"Intento de acceso SMB (simulado)","severity":"HIGH","count":"1","incrementDestPort":false}'>
-                        <strong>Alerta tipo Suricata</strong><br><small>1 evento de tipo alert</small>
+                        <strong>Alerta tipo Suricata</strong><small>1 evento de tipo alert</small>
                     </button>
                     <p class="form-hint mt-2 mb-0">Los umbrales se configuran en <em>Configuración</em>. Estos eventos se marcan como SIMULATED y pasan por el mismo motor de reglas que Suricata.</p>
                 </div>

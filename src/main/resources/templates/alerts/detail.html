@@ -20,7 +20,7 @@
                 </div>
                 <div class="body">
                     <p class="fw-semibold fs-6" th:text="${alert.description}">Descripción</p>
-                    <dl class="row mb-0 small">
+                    <dl class="row mb-0 small ng-dl">
                         <dt class="col-sm-4 text-muted">Identificador</dt><dd class="col-sm-8 mono" th:text="'#' + ${alert.id}">#1</dd>
                         <dt class="col-sm-4 text-muted">Generada</dt><dd class="col-sm-8" th:text="${@fmt.dateTime(alert.createdAt)}">fecha</dd>
                         <dt class="col-sm-4 text-muted">Última actualización</dt><dd class="col-sm-8" th:text="${@fmt.dateTime(alert.updatedAt)}">fecha</dd>
@@ -34,7 +34,7 @@
                     <span th:replace="~{fragments :: source(${event.source})}"></span>
                 </div>
                 <div class="body">
-                    <dl class="row small">
+                    <dl class="row small ng-dl">
                         <dt class="col-sm-4 text-muted">Fecha del evento</dt><dd class="col-sm-8" th:text="${@fmt.dateTime(event.eventTime)}">fecha</dd>
                         <dt class="col-sm-4 text-muted">Tipo</dt><dd class="col-sm-8 mono" th:text="${event.eventType}">flow</dd>
                         <dt class="col-sm-4 text-muted">Origen</dt><dd class="col-sm-8 mono" th:text="${event.srcIp + (event.srcPort != null ? ':' + event.srcPort : '')}">0.0.0.0</dd>
@@ -71,7 +71,7 @@
                         <div class="title">Sin coincidencias en inventario</div>
                         <p class="mb-0">Ningún dispositivo registrado coincide con la IP de origen o destino del evento.</p>
                     </div>
-                    <div th:each="d : ${involvedDevices}" class="border rounded-3 p-3 mb-2 bg-light">
+                    <div th:each="d : ${involvedDevices}" class="ng-subcard mb-2">
                         <div class="d-flex justify-content-between align-items-start">
                             <div>
                                 <strong th:text="${d.name}">Equipo</strong><br>

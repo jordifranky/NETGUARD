@@ -4,44 +4,74 @@
 <body>
 <main>
     <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 mb-3">
-        <div class="col">
+        <div class="col ng-reveal">
             <div class="ng-card kpi kpi-navy">
-                <div class="kpi-top"><span class="label">Dispositivos</span></div>
+                <div class="kpi-top">
+                    <span class="label">Dispositivos</span>
+                    <span class="kpi-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                    </span>
+                </div>
                 <div class="value" data-kpi="totalDevices" th:text="${stats.totalDevices}">0</div>
                 <div class="hint">Registrados en inventario</div>
             </div>
         </div>
-        <div class="col">
+        <div class="col ng-reveal ng-delay-1">
             <div class="ng-card kpi kpi-ok">
-                <div class="kpi-top"><span class="label">Activos</span></div>
+                <div class="kpi-top">
+                    <span class="label">Activos</span>
+                    <span class="kpi-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                </div>
                 <div class="value" data-kpi="activeDevices" th:text="${stats.activeDevices}">0</div>
                 <div class="hint">Monitoreo habilitado</div>
             </div>
         </div>
-        <div class="col">
+        <div class="col ng-reveal ng-delay-2">
             <div class="ng-card kpi">
-                <div class="kpi-top"><span class="label">Eventos recibidos</span></div>
+                <div class="kpi-top">
+                    <span class="label">Eventos recibidos</span>
+                    <span class="kpi-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </span>
+                </div>
                 <div class="value" data-kpi="totalEvents" th:text="${stats.totalEvents}">0</div>
                 <div class="hint">Suricata: <span data-kpi="suricataEvents" th:text="${stats.suricataEvents}">0</span> · Simulados: <span data-kpi="simulatedEvents" th:text="${stats.simulatedEvents}">0</span></div>
             </div>
         </div>
-        <div class="col">
+        <div class="col ng-reveal ng-delay-3">
             <div class="ng-card kpi kpi-navy">
-                <div class="kpi-top"><span class="label">Alertas generadas</span></div>
+                <div class="kpi-top">
+                    <span class="label">Alertas generadas</span>
+                    <span class="kpi-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                    </span>
+                </div>
                 <div class="value" data-kpi="totalAlerts" th:text="${stats.totalAlerts}">0</div>
                 <div class="hint">Resueltas: <span data-kpi="resolvedAlerts" th:text="${stats.resolvedAlerts}">0</span></div>
             </div>
         </div>
-        <div class="col">
+        <div class="col ng-reveal ng-delay-4">
             <div class="ng-card kpi kpi-danger">
-                <div class="kpi-top"><span class="label">Alertas críticas</span></div>
+                <div class="kpi-top">
+                    <span class="label">Alertas críticas</span>
+                    <span class="kpi-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+                    </span>
+                </div>
                 <div class="value text-danger" data-kpi="criticalAlerts" th:text="${stats.criticalAlerts}">0</div>
                 <div class="hint">Prioridad máxima</div>
             </div>
         </div>
-        <div class="col">
+        <div class="col ng-reveal ng-delay-5">
             <div class="ng-card kpi kpi-warn">
-                <div class="kpi-top"><span class="label">Alertas pendientes</span></div>
+                <div class="kpi-top">
+                    <span class="label">Alertas pendientes</span>
+                    <span class="kpi-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </span>
+                </div>
                 <div class="value" data-kpi="pendingAlerts" th:text="${stats.pendingAlerts}">0</div>
                 <div class="hint">Nuevas (<span data-kpi="newAlerts" th:text="${stats.newAlerts}">0</span>) + En revisión</div>
             </div>
@@ -52,7 +82,7 @@
         <div class="col-lg-8">
             <div class="ng-card h-100">
                 <div class="head">
-                    <h2>Eventos por periodo</h2>
+                    <h2>Eventos por periodo <span class="ng-card-sub d-none d-sm-inline ms-2">Suricata EVE vs. Simulados</span></h2>
                     <div class="btn-group btn-group-sm" role="group" aria-label="Periodo">
                         <button type="button" class="btn btn-outline-primary" data-days="1">24 h</button>
                         <button type="button" class="btn btn-outline-primary active" data-days="7">7 días</button>
@@ -64,7 +94,7 @@
         </div>
         <div class="col-lg-4">
             <div class="ng-card h-100">
-                <div class="head"><h2>Alertas por gravedad</h2></div>
+                <div class="head"><h2>Alertas por gravedad <span class="ng-card-sub d-none d-sm-inline ms-2">Distribución activa</span></h2></div>
                 <div class="body">
                     <div class="chart-box"><canvas id="severityChart"></canvas></div>
                     <p id="severityEmpty" class="empty d-none mb-0 pb-0">Aún no hay alertas generadas.</p>
@@ -76,13 +106,13 @@
     <div class="row g-3 mb-3">
         <div class="col-lg-7">
             <div class="ng-card h-100">
-                <div class="head"><h2>Evolución de incidentes</h2></div>
+                <div class="head"><h2>Evolución de incidentes <span class="ng-card-sub d-none d-sm-inline ms-2">Totales vs. alta prioridad</span></h2></div>
                 <div class="body"><div class="chart-box"><canvas id="incidentsChart"></canvas></div></div>
             </div>
         </div>
         <div class="col-lg-5">
             <div class="ng-card h-100">
-                <div class="head"><h2>Distribución de tipos de eventos</h2></div>
+                <div class="head"><h2>Distribución de tipos de eventos <span class="ng-card-sub d-none d-sm-inline ms-2">Categorías EVE</span></h2></div>
                 <div class="body">
                     <div class="chart-box"><canvas id="eventTypesChart"></canvas></div>
                     <p id="eventTypesEmpty" class="empty d-none mb-0 pb-0">Aún no hay eventos registrados.</p>

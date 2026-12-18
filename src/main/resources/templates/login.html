@@ -4,44 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Iniciar sesión · NETGUARD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/netguard.css}">
 </head>
 <body>
 <div class="login-wrap">
-    <div class="login-card">
-        <div class="brand">
-            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <path d="M24 3 6 10v13c0 11 7.5 19 18 22 10.5-3 18-11 18-22V10L24 3Z" fill="#0b192c" stroke="#2563eb" stroke-width="2.5"/>
-                <circle cx="24" cy="22" r="3.5" fill="#60a5fa"/>
-                <path d="M16 22a8 8 0 0 1 16 0M11.5 22a12.5 12.5 0 0 1 25 0" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M24 26v8" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-            <div>
-                <div class="name">NETGUARD</div>
-                <small>MONITOREO Y SEGURIDAD DE REDES</small>
+    <div class="login-stage ng-reveal">
+        <div class="login-card">
+            <div class="brand">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M24 3 6 10v13c0 11 7.5 19 18 22 10.5-3 18-11 18-22V10L24 3Z" fill="#0b192c" stroke="#2563eb" stroke-width="2.5"/>
+                    <circle cx="24" cy="22" r="3.5" fill="#60a5fa"/>
+                    <path d="M16 22a8 8 0 0 1 16 0M11.5 22a12.5 12.5 0 0 1 25 0" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M24 26v8" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <div class="name">NETGUARD</div>
+                    <small>SEGURIDAD DE REDES</small>
+                </div>
             </div>
+
+            <h1 class="login-title">Iniciar sesión</h1>
+
+            <div class="alert alert-danger py-2 small" th:if="${param.error}">Usuario o contraseña incorrectos.</div>
+            <div class="alert alert-success py-2 small" th:if="${param.logout}">Sesión cerrada correctamente.</div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label class="form-label" for="username">Usuario</label>
+                    <input class="form-control" id="username" name="username" type="text" autocomplete="username" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label" for="password">Contraseña</label>
+                    <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <button class="btn btn-primary w-100 py-2 fw-semibold" type="submit">Ingresar</button>
+            </form>
         </div>
 
-        <div class="alert alert-danger py-2 small" th:if="${param.error}">Usuario o contraseña incorrectos.</div>
-        <div class="alert alert-success py-2 small" th:if="${param.logout}">Sesión cerrada correctamente.</div>
-
-        <form th:action="@{/login}" method="post">
-            <div class="mb-3">
-                <label class="form-label" for="username">Usuario</label>
-                <input class="form-control" id="username" name="username" type="text" autocomplete="username" required autofocus>
-            </div>
-            <div class="mb-4">
-                <label class="form-label" for="password">Contraseña</label>
-                <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
-            </div>
-            <button class="btn btn-primary w-100 py-2 fw-semibold" type="submit">Ingresar al sistema</button>
-        </form>
-        <p class="text-center text-muted small mt-4 mb-0">
-            Proyecto Integrador · Grupo Bravo · Cibertec<br>
-            Uso exclusivo en entorno de laboratorio autorizado.
-        </p>
+        <p class="login-foot">Acceso restringido a personal autorizado</p>
     </div>
 </div>
+<script>
+(function () {
+    try {
+        sessionStorage.removeItem('ng_just_logged_in');
+        var form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function () {
+                sessionStorage.setItem('ng_just_logged_in', '1');
+            });
+        }
+    } catch (e) {}
+})();
+</script>
 </body>
 </html>

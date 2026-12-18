@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${title} + ' · NETGUARD'">NETGUARD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/netguard.css}">
 </head>
@@ -22,7 +25,7 @@
         <span><span class="name">NETGUARD</span><span class="tag">MONITOREO DE SEGURIDAD</span></span>
     </a>
     <nav class="ng-nav">
-        <div class="section">Monitoreo</div>
+        <div class="section">01 · Monitoreo</div>
         <a th:href="@{/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
             Dashboard
@@ -37,7 +40,7 @@
             <span class="ng-nav-badge" th:if="${newAlertsCount != null and newAlertsCount > 0}" th:text="${newAlertsCount}">0</span>
         </a>
 
-        <div class="section">Gestión</div>
+        <div class="section">02 · Gestión</div>
         <a th:href="@{/devices}" th:classappend="${active == 'devices'} ? 'active'">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
             Dispositivos
@@ -47,7 +50,7 @@
             Respuesta y acciones
         </a>
 
-        <div class="section">Ingesta</div>
+        <div class="section">03 · Ingesta</div>
         <a th:href="@{/import}" th:classappend="${active == 'import'} ? 'active'">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
             Importar EVE JSON
@@ -57,15 +60,15 @@
             Simulador
         </a>
 
-        <div class="section" th:if="${isAdmin}">Administración</div>
+        <div class="section" th:if="${isAdmin}">04 · Administración</div>
         <a th:if="${isAdmin}" th:href="@{/settings}" th:classappend="${active == 'settings'} ? 'active'">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
             Configuración
         </a>
     </nav>
     <div class="ng-sidebar-foot">
-        <strong>Grupo Bravo · Cibertec</strong><br>
-        Entorno académico de laboratorio
+        <strong>NETGUARD Security</strong><br>
+        <span class="ng-status-line"><span class="ng-live-dot" aria-hidden="true"></span> Sistema operativo</span>
     </div>
 </aside>
 
@@ -73,6 +76,7 @@
     <header class="ng-topbar">
         <button class="btn btn-outline-secondary btn-sm ng-menu-btn" id="menuToggle" type="button" aria-label="Menú">☰</button>
         <div class="ng-topbar-title">
+            <span class="ng-topbar-eyebrow">NETGUARD · SEGURIDAD DE REDES</span>
             <h1 th:text="${title}">Título</h1>
         </div>
 
@@ -100,19 +104,23 @@
                     <div class="text-muted text-truncate" th:text="${na.description}">Descripción</div>
                     <small class="text-muted" th:text="${@fmt.dateTime(na.createdAt)}">fecha</small>
                 </a>
-                <div class="p-2 bg-light text-center border-top">
+                <div class="ng-notif-foot">
                     <a class="small fw-semibold" th:href="@{/alerts(status=NEW)}">Ver alertas nuevas →</a>
                 </div>
             </div>
         </div>
 
-        <div class="ng-user">
+        <div class="ng-user" th:attr="data-user-name=${currentUser},data-user-role=${currentUser != null ? (isAdmin ? 'Administrador' : 'Analista') : null}">
             <div class="ng-avatar" th:text="${currentUser != null ? #strings.substring(currentUser, 0, 1) : '?'}">A</div>
             <div class="who d-none d-md-block">
                 <strong th:text="${currentUser}">usuario</strong><br>
                 <small th:if="${currentUser != null}" th:text="${isAdmin} ? 'Administrador' : 'Analista'">Rol</small>
             </div>
-            <form th:action="@{/logout}" method="post" class="m-0">
+            <form th:action="@{/logout}" method="post" class="m-0"
+                  data-confirm="¿Estás seguro de que deseas cerrar sesión?"
+                  data-confirm-title="Cerrar sesión"
+                  data-confirm-btn="Sí, salir"
+                  data-confirm-danger="true">
                 <button type="submit" class="btn btn-outline-secondary btn-sm">Salir</button>
             </form>
         </div>
@@ -135,7 +143,7 @@
 <div class="modal fade" id="ngConfirmModal" tabindex="-1" aria-labelledby="ngConfirmTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
-            <div class="modal-header bg-light">
+            <div class="modal-header">
                 <h5 class="modal-title fs-6 fw-bold" id="ngConfirmTitle">Confirmar acción</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>

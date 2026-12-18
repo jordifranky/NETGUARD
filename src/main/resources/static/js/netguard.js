@@ -20,6 +20,7 @@
 
   // Confirmacion de acciones
   var confirmModalEl = document.getElementById('ngConfirmModal');
+  var confirmTitleEl = document.getElementById('ngConfirmTitle');
   var confirmMessageEl = document.getElementById('ngConfirmMessage');
   var confirmAcceptBtn = document.getElementById('ngConfirmAccept');
   var pendingForm = null;
@@ -42,9 +43,18 @@
     form.addEventListener('submit', function (e) {
       if (form.dataset.confirmed === 'true') { return; }
       var msg = form.getAttribute('data-confirm');
+      var customTitle = form.getAttribute('data-confirm-title') || 'Confirmar acción';
+      var customBtn = form.getAttribute('data-confirm-btn') || 'Confirmar';
+      var isDanger = form.getAttribute('data-confirm-danger') === 'true';
       if (confirmModal && confirmMessageEl) {
         e.preventDefault();
         pendingForm = form;
+        if (confirmTitleEl) { confirmTitleEl.textContent = customTitle; }
+        if (confirmAcceptBtn) {
+          confirmAcceptBtn.textContent = customBtn;
+          confirmAcceptBtn.classList.toggle('btn-danger', isDanger);
+          confirmAcceptBtn.classList.toggle('btn-primary', !isDanger);
+        }
         confirmMessageEl.textContent = msg;
         confirmModal.show();
       } else if (!window.confirm(msg)) {
@@ -52,6 +62,50 @@
       }
     });
   });
+
+  // Notificacion de bienvenida tras iniciar sesion (no intrusiva)
+  try {
+    if (sessionStorage.getItem('ng_just_logged_in') === '1') {
+      sessionStorage.removeItem('ng_just_logged_in');
+      var userBox = document.querySelector('.ng-user[data-user-name]');
+      var userName = userBox ? userBox.getAttribute('data-user-name') : '';
+      if (userName) {
+        var userRole = userBox.getAttribute('data-user-role') || '';
+        var toast = document.createElement('div');
+        toast.className = 'ng-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+
+        var iconWrap = document.createElement('span');
+        iconWrap.className = 'ng-toast-icon';
+        iconWrap.setAttribute('aria-hidden', 'true');
+        iconWrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>';
+
+        var copy = document.createElement('div');
+        copy.className = 'ng-toast-copy';
+        var title = document.createElement('strong');
+        title.textContent = 'Bienvenido, ' + userName;
+        var sub = document.createElement('span');
+        sub.textContent = userRole ? 'Sesión iniciada · ' + userRole : 'Sesión iniciada correctamente';
+        copy.append(title, sub);
+
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'ng-toast-close';
+        closeBtn.setAttribute('aria-label', 'Cerrar aviso');
+        closeBtn.textContent = '×';
+        closeBtn.addEventListener('click', function () { toast.remove(); });
+
+        toast.append(iconWrap, copy, closeBtn);
+        document.body.appendChild(toast);
+
+        setTimeout(function () {
+          toast.classList.add('is-leaving');
+          setTimeout(function () { toast.remove(); }, 250);
+        }, 4500);
+      }
+    }
+  } catch (err) { /* sessionStorage no disponible */ }
 
   // Modal JSON
   var jsonModalEl = document.getElementById('ngJsonModal');
@@ -136,39 +190,84 @@
   var chartCanvas = document.getElementById('eventsChart');
   if (!chartCanvas || typeof Chart === 'undefined') { return; }
 
-  var electric = '#2563eb';
-  var navy = '#0f233f';
+  var teal = '#0f6b72';
+  var obsidian = '#14181f';
+  var stone = '#a8a296';
+  var crimson = '#b91c1c';
+  var tickColor = '#6b665d';
+  var gridColor = 'rgba(20, 24, 31, 0.08)';
   var days = 7;
+
+  Chart.defaults.font.family = '"DM Sans", "Segoe UI", system-ui, sans-serif';
+  Chart.defaults.font.size = 11.5;
+  Chart.defaults.color = tickColor;
+
+  var tooltipStyle = {
+    backgroundColor: '#101318',
+    titleColor: '#f8f6f1',
+    bodyColor: '#d5cfc4',
+    borderColor: 'rgba(255, 255, 255, 0.12)',
+    borderWidth: 1,
+    padding: 10,
+    cornerRadius: 8,
+    displayColors: true,
+    boxPadding: 4
+  };
+
+  function makeLineGrad(ctx, r, g, b) {
+    var grad = ctx.createLinearGradient(0, 0, 0, 240);
+    grad.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ', 0.22)');
+    grad.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ', 0.0)');
+    return grad;
+  }
 
   var eventsChart = new Chart(chartCanvas, {
     type: 'bar',
     data: {
       labels: [],
       datasets: [
-        { label: 'Suricata', data: [], backgroundColor: electric, borderRadius: 4 },
-        { label: 'Simulados', data: [], backgroundColor: '#94a3b8', borderRadius: 4 }
+        { label: 'Suricata', data: [], backgroundColor: teal, borderRadius: 5, maxBarThickness: 28 },
+        { label: 'Simulados', data: [], backgroundColor: stone, borderRadius: 5, maxBarThickness: 28 }
       ]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       scales: {
-        x: { stacked: true, grid: { display: false } },
-        y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }
+        x: { stacked: true, grid: { display: false }, border: { display: false } },
+        y: {
+          stacked: true,
+          beginAtZero: true,
+          ticks: { precision: 0 },
+          grid: { color: gridColor, tickLength: 0 },
+          border: { display: false, dash: [4, 4] }
+        }
       },
-      plugins: { legend: { position: 'bottom' } }
+      plugins: {
+        legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 16 } },
+        tooltip: tooltipStyle
+      }
     }
   });
 
-  var sevColors = { LOW: '#0284c7', MEDIUM: '#d97706', HIGH: '#ea580c', CRITICAL: '#dc2626' };
+  var sevColors = { LOW: '#0369a1', MEDIUM: '#ca8a04', HIGH: '#c2410c', CRITICAL: '#b91c1c' };
   var sevLabels = { LOW: 'Baja', MEDIUM: 'Media', HIGH: 'Alta', CRITICAL: 'Crítica' };
   var sevChart = new Chart(document.getElementById('severityChart'), {
     type: 'doughnut',
-    data: { labels: [], datasets: [{ data: [], backgroundColor: [], borderWidth: 0 }] },
-    options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
+    data: { labels: [], datasets: [{ data: [], backgroundColor: [], borderColor: '#fcfbf9', borderWidth: 2.5 }] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '68%',
+      plugins: {
+        legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 14 } },
+        tooltip: tooltipStyle
+      }
+    }
   });
 
   var incidentsCanvas = document.getElementById('incidentsChart');
+  var incidentsCtx = incidentsCanvas ? incidentsCanvas.getContext('2d') : null;
   var incidentsChart = incidentsCanvas ? new Chart(incidentsCanvas, {
     type: 'line',
     data: {
@@ -177,20 +276,30 @@
         {
           label: 'Total alertas',
           data: [],
-          borderColor: electric,
-          backgroundColor: 'rgba(37, 99, 235, 0.12)',
+          borderColor: teal,
+          backgroundColor: incidentsCtx ? makeLineGrad(incidentsCtx, 15, 107, 114) : 'rgba(15, 107, 114, 0.14)',
+          borderWidth: 2.2,
           fill: true,
-          tension: 0.3,
-          pointRadius: 3
+          tension: 0.32,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          pointBackgroundColor: '#fcfbf9',
+          pointBorderColor: teal,
+          pointBorderWidth: 2
         },
         {
           label: 'Críticas / Altas',
           data: [],
-          borderColor: '#dc2626',
-          backgroundColor: 'rgba(220, 38, 38, 0.08)',
+          borderColor: crimson,
+          backgroundColor: incidentsCtx ? makeLineGrad(incidentsCtx, 185, 28, 28) : 'rgba(185, 28, 28, 0.1)',
+          borderWidth: 2.2,
           fill: true,
-          tension: 0.3,
-          pointRadius: 3
+          tension: 0.32,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          pointBackgroundColor: '#fcfbf9',
+          pointBorderColor: crimson,
+          pointBorderWidth: 2
         }
       ]
     },
@@ -198,10 +307,18 @@
       responsive: true,
       maintainAspectRatio: false,
       scales: {
-        x: { grid: { display: false } },
-        y: { beginAtZero: true, ticks: { precision: 0 } }
+        x: { grid: { display: false }, border: { display: false } },
+        y: {
+          beginAtZero: true,
+          ticks: { precision: 0 },
+          grid: { color: gridColor, tickLength: 0 },
+          border: { display: false }
+        }
       },
-      plugins: { legend: { position: 'bottom' } }
+      plugins: {
+        legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 16 } },
+        tooltip: tooltipStyle
+      }
     }
   }) : null;
 
@@ -213,8 +330,9 @@
       datasets: [{
         label: 'Cantidad',
         data: [],
-        backgroundColor: [navy, electric, '#0284c7', '#64748b', '#475569'],
-        borderRadius: 4
+        backgroundColor: [obsidian, teal, '#0369a1', '#a16207', '#78716c'],
+        borderRadius: 5,
+        maxBarThickness: 22
       }]
     },
     options: {
@@ -222,10 +340,10 @@
       responsive: true,
       maintainAspectRatio: false,
       scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 } },
-        y: { grid: { display: false } }
+        x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: gridColor, tickLength: 0 }, border: { display: false } },
+        y: { grid: { display: false }, border: { display: false } }
       },
-      plugins: { legend: { display: false } }
+      plugins: { legend: { display: false }, tooltip: tooltipStyle }
     }
   }) : null;
 

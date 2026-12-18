@@ -36,7 +36,7 @@
     <div class="ng-card">
         <div class="head"><h2>Parámetros del sistema (solo lectura)</h2></div>
         <div class="body small">
-            <dl class="row mb-0">
+            <dl class="row mb-0 ng-dl">
                 <dt class="col-sm-4 text-muted">Tamaño máximo de archivo EVE</dt><dd class="col-sm-8"><span th:text="${maxSizeMb}">10</span> MB</dd>
                 <dt class="col-sm-4 text-muted">Máximo de líneas por importación</dt><dd class="col-sm-8" th:text="${maxLines}">50000</dd>
                 <dt class="col-sm-4 text-muted">Credenciales y base de datos</dt><dd class="col-sm-8">Configuradas por variables de entorno (ver <code>.env.example</code>).</dd>
